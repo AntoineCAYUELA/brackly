@@ -149,7 +149,7 @@ p {
 }
 
 .haut h1 {
-  font-size: clamp(2.25rem, 9.6vw, 5rem);
+  font-size: clamp(2.5rem, 10.6vw, 5rem);
   line-height: 1.04;
   letter-spacing: -0.035em;
   font-weight: 800;
@@ -275,10 +275,10 @@ p {
 }
 
 .prix__montant {
-  font-size: clamp(2rem, 7.4vw, 3.5rem);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  font-weight: 800;
+  font-size: clamp(1.75rem, 5.2vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 700;
   max-width: 14ch;
 }
 
@@ -326,10 +326,10 @@ p {
 }
 
 .appel__phrase {
-  font-size: clamp(1.875rem, 7vw, 3.75rem);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  font-weight: 800;
+  font-size: clamp(1.75rem, 5.2vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 700;
   max-width: 18ch;
   text-wrap: balance;
 }
