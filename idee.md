@@ -512,3 +512,39 @@ Concurrents du même domaine : aucune app de planning trouvée sous ces 3 noms (
 Le test du téléphone (tableau plus haut) se fait avec ces 3 noms à la place des précédents.
 
 Écartés en route (domaine .fr pris) : Horalie, Quartia, Trokia, Horaly, Dispoz, Trokéa, Horéa, Remplia, Permia, Équipia, Entria, Horalia, Crénéa, Planéa.
+
+---
+# Jour 2 - Flags
+
+## Relecture à plusieurs agents (première version) - E1
+
+Workflow Claude Code : 1 constructeur (skill impeccable) + 3 relecteurs en parallèle, en lecture seule, classant les défauts en bloquant / important / mineur.
+
+**Défauts signalés (1re passe)**
+
+| Relecteur | Bloquant | Important | Mineur | Total |
+|---|---|---|---|---|
+| Téléphone / design (impeccable critique) | 0 | 1 | 5 | 6 |
+| Accessibilité / technique (web-design-guidelines) | 0 | 0 | 7 | 7 |
+| Texte (fidélité à contenu.md, MVP) | 0 | 1 | 5 | 6 |
+| **Total** | 0 | 2 | 17 | **19** |
+
+**Défauts confirmés après vérification : 15** (vérifiés dans le code et sur capture à 375 px ; 3 doublons entre relecteurs et 1 remarque hors page retirés). 11 corrigés, 4 gardés volontairement :
+- gardés : les questions de la FAQ restent en h2 ; pas de lien d'évitement (il faudrait un texte absent de contenu.md) ; deux boutons visibles sur le premier écran (en-tête + haut de page), acceptable ; pied de page « Créneli » (validé).
+- 2e passe des relecteurs après corrections : design 0, technique 0, texte 1 mineur (le sous-titre « un collègue le prend » peut se lire comme une bourse aux créneaux) : gardé, décision du 01/12.
+
+**Un défaut que je n'avais pas vu :** « Un collègue disponible le prend depuis son téléphone » promettait que le collègue agit lui-même dans l'outil, alors que le MVP de lundi prévoit que l'employé remplit seul le formulaire (le tableau partagé est en Should). Étapes réécrites dans contenu.md pour coller au MVP.
+
+**Défauts corrigés**
+
+| Défaut | Gravité | Commit |
+|---|---|---|
+| Hiérarchie aplatie sur téléphone : titre 36 px, prix 32 px, dernier appel 30 px, même graisse | important | `1787a94` |
+| Le « € » peut être séparé de son nombre en fin de ligne | mineur | `89202e4` |
+| Étapes qui promettaient plus que le MVP, phrase LinkedIn non vérifiable, minuscule sous le prix, apostrophes droites, `role="list"`, CSS inutile, en-tête collant qui masque le focus, `theme-color`, 300 px de vide en bas | important / mineurs | inclus dans `09c2a4f` |
+
+## La première version enregistrée - A1
+
+FLAG-A1-09c2a4f
+
+- [ ] Capture d'écran de la page ouverte dans le navigateur (à faire par moi).
