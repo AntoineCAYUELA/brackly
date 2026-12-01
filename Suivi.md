@@ -24,10 +24,10 @@ Notes liées : [[idee]] · [[contenu]]
 - [ ] B4 : retouches, consignées dans [[recette]]
 - [ ] B5 : identité visuelle + vérification mobile
 - [ ] C1 / D2 : formulaire Formspree branché
-- [ ] A2 : GitHub + Vercel + domaine creneli.xyz
+- [ ] A2 : GitHub + Vercel + domaine creneli.fr (OVH, sans hébergement)
 - [ ] B6 : recette par un autre groupe
 - [ ] B7 : post LinkedIn avec le lien
 	- post du jour 1 en cours de publication
 
 > [!tip] Objectif
-> Page en ligne sur creneli.xyz avant 16h30. Si le temps manque, A2 passe avant B5 et B6.
+> Page en ligne sur creneli.fr avant 16h30. Si le temps manque, A2 passe avant B5 et B6.
