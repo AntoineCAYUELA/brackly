@@ -271,11 +271,11 @@ Must (4 au maximum) :
 - Formulaire d'échange : qui cède, qui prend, date, horaire → génère une demande propre à envoyer au manager
 - Bouton « S'abonner » en paiement de test
 - Exemple de demande visible sans inscription (démo)
+- Validation du manager en un clic par lien
 
 Should :
 - Tableau partagé des créneaux à céder pour une équipe
 Could :
-- Validation du manager en un clic par lien
 Won't (3 au minimum) :
 - Comptes utilisateurs
 - Planning complet du magasin
