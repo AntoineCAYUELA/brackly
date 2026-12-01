@@ -1,0 +1,10 @@
+# Config locale Obsidian
+.obsidian/
+
+# Chapitre 8
+.env
+.DS_Store
+node_modules/
+
+# Coffre Obsidian vide créé par erreur
+MaStartup/
