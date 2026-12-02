@@ -1,19 +1,23 @@
-/* Créneli : page d'accueil. Mobile d'abord (375 px), puis élargie. */
+/* Brackly : page d'accueil. Mobile d'abord (375 px), puis élargie. */
 
 :root {
-  --fond: #f5f6f3;
-  --fond-alt: #eaece6;
-  --encre: #15170f;
-  --encre-douce: #3d4137;
-  --trait: #d3d6cd;
-  --accent: #0b6b4c;
-  --accent-fonce: #08533a;
-  --sur-accent: #ffffff;
+  color-scheme: dark;
+
+  --fond: #0e1016;
+  --surface: #171a23;
+  --surface-haute: #1f2330;
+  --encre: #eef0f5;
+  --encre-douce: #a9afbd;
+  --trait: #2a2f3d;
+  --accent: #ffb547;        /* or du trophée : boutons et gagnants */
+  --accent-clair: #ffc970;
+  --sur-accent: #1a1204;
+  --valide: #5fd39a;
 
   --police: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   --gouttiere: 1.25rem;
-  --rythme: clamp(4rem, 10vw, 8rem);
+  --rythme: clamp(4rem, 10vw, 7.5rem);
   --largeur: 72rem;
 }
 
@@ -45,20 +49,31 @@ body {
 }
 
 ::selection {
-  background: var(--encre);
-  color: var(--fond);
+  background: var(--accent);
+  color: var(--sur-accent);
 }
 
-h1, h2, p, ol, figure, blockquote {
+h1, h2, h3, p, ol, figure, blockquote {
   margin: 0;
 }
 
-h1, h2 {
+h1, h2, h3 {
   text-wrap: balance;
 }
 
 p {
   text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 .enveloppe {
@@ -68,7 +83,7 @@ p {
   padding: 0 var(--gouttiere);
 }
 
-/* ---------- Bouton : seul porteur de la couleur d'accent ---------- */
+/* ---------- Bouton ---------- */
 
 .bouton {
   display: inline-flex;
@@ -79,20 +94,18 @@ p {
   border-radius: 0.625rem;
   background: var(--accent);
   color: var(--sur-accent);
-  font-weight: 650;
+  font-weight: 700;
   font-size: 1.0625rem;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
-  box-shadow: 0 1px 2px rgba(21, 23, 15, 0.12), 0 6px 16px -6px rgba(11, 107, 76, 0.45);
+  box-shadow: 0 8px 24px -10px rgba(255, 181, 71, 0.55);
   transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
-              transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+              transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .bouton:hover {
-  background: var(--accent-fonce);
-  box-shadow: 0 1px 2px rgba(21, 23, 15, 0.14), 0 10px 22px -8px rgba(11, 107, 76, 0.55);
+  background: var(--accent-clair);
 }
 
 .bouton:active {
@@ -109,6 +122,7 @@ p {
   padding: 0.5rem 0.875rem;
   font-size: 0.875rem;
   border-radius: 0.5rem;
+  box-shadow: none;
 }
 
 /* ---------- En-tête ---------- */
@@ -117,13 +131,13 @@ p {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(245, 246, 243, 0.94);
+  background: rgba(14, 16, 22, 0.94);
   border-bottom: 1px solid var(--trait);
 }
 
 @supports (backdrop-filter: blur(8px)) {
   .entete {
-    background: rgba(245, 246, 243, 0.82);
+    background: rgba(14, 16, 22, 0.78);
     backdrop-filter: saturate(1.4) blur(10px);
   }
 }
@@ -137,7 +151,7 @@ p {
 }
 
 .marque {
-  font-weight: 750;
+  font-weight: 800;
   font-size: 1.25rem;
   letter-spacing: -0.02em;
 }
@@ -145,28 +159,143 @@ p {
 /* ---------- Haut de page ---------- */
 
 .haut {
-  padding: 3.5rem 0 var(--rythme);
+  padding: 3rem 0 var(--rythme);
+}
+
+.surtitre {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  color: var(--accent);
+  letter-spacing: 0.01em;
 }
 
 .haut h1 {
-  font-size: clamp(2.5rem, 10.6vw, 5rem);
-  line-height: 1.04;
+  margin-top: 0.75rem;
+  font-size: clamp(2.5rem, 11vw, 4.75rem);
+  line-height: 1.03;
   letter-spacing: -0.035em;
-  font-weight: 800;
-  max-width: 14ch;
+  font-weight: 850;
+  max-width: 13ch;
 }
 
 .haut__sous-titre {
   margin-top: 1.5rem;
-  font-size: clamp(1.1875rem, 2.4vw, 1.5rem);
+  font-size: clamp(1.1875rem, 2.4vw, 1.4375rem);
   line-height: 1.45;
   color: var(--encre-douce);
-  max-width: 34ch;
+  max-width: 36ch;
 }
 
 .haut .bouton {
   margin-top: 2.25rem;
   width: 100%;
+}
+
+/* ---------- Arbre d'exemple ---------- */
+
+.arbre {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--trait);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.arbre__tour {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 0.75rem;
+}
+
+.arbre__titre {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--encre-douce);
+}
+
+.arbre__tour--finale {
+  position: relative;
+}
+
+/* trait qui relie les demi-finales à la finale */
+.arbre__tour--finale .match::before {
+  content: "";
+  position: absolute;
+  left: -1.5rem;
+  top: 50%;
+  width: 1.5rem;
+  border-top: 2px solid var(--trait);
+}
+
+.match {
+  position: relative;
+  border: 1px solid var(--trait);
+  border-radius: 0.625rem;
+  background: var(--surface-haute);
+  overflow: hidden;
+}
+
+.match__joueur {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--encre-douce);
+}
+
+.match__joueur + .match__joueur {
+  border-top: 1px solid var(--trait);
+}
+
+.match__joueur--gagnant {
+  color: var(--encre);
+}
+
+.match__joueur--gagnant .score {
+  color: var(--accent);
+}
+
+.score {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.match__etat {
+  padding: 0.3rem 0.625rem;
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--valide);
+  background: rgba(95, 211, 154, 0.08);
+  border-top: 1px solid var(--trait);
+}
+
+.match__etat::before {
+  content: "✓ ";
+}
+
+.match__etat--attente {
+  color: var(--encre-douce);
+  background: transparent;
+}
+
+.match__etat--attente::before {
+  content: "";
+}
+
+.arbre__legende {
+  grid-column: 1 / -1;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--encre-douce);
 }
 
 /* ---------- Blocs ---------- */
@@ -177,11 +306,11 @@ p {
 }
 
 .bloc h2 {
-  font-size: clamp(1.75rem, 6.4vw, 3rem);
+  font-size: clamp(1.75rem, 6.4vw, 2.875rem);
   line-height: 1.1;
   letter-spacing: -0.03em;
-  font-weight: 780;
-  max-width: 18ch;
+  font-weight: 800;
+  max-width: 20ch;
 }
 
 .texte {
@@ -192,66 +321,69 @@ p {
 }
 
 .bloc__grille > * + * {
-  margin-top: 1.75rem;
+  margin-top: 1.5rem;
 }
 
-/* ---------- Étapes ---------- */
+/* ---------- Fonctions ---------- */
 
-.etapes {
+.fonctions {
   list-style: none;
   padding: 0;
-  counter-reset: etape;
-}
-
-.etapes li {
-  counter-increment: etape;
-  position: relative;
+  margin-top: 2.5rem;
   display: grid;
-  grid-template-columns: 3rem 1fr;
-  gap: 0 1rem;
-  align-items: center;
-  padding: 1.25rem 0;
-  font-size: 1.1875rem;
-  line-height: 1.45;
-  font-weight: 560;
+  gap: 1rem;
+  counter-reset: fonction;
 }
 
-.etapes li + li {
-  border-top: 1px solid var(--trait);
+.fonction {
+  counter-increment: fonction;
+  padding: 1.5rem;
+  border: 1px solid var(--trait);
+  border-radius: 1rem;
+  background: var(--surface);
 }
 
-.etapes li::before {
-  content: counter(etape);
+.fonction::before {
+  content: counter(fonction);
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 50%;
-  border: 2px solid var(--encre);
-  font-weight: 750;
-  font-size: 1.25rem;
-  font-variant-numeric: tabular-nums;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 1.0625rem;
   line-height: 1;
 }
 
-.etapes li:last-child::before {
-  background: var(--encre);
-  color: var(--fond);
+.fonction h3 {
+  margin-top: 1.125rem;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 750;
+}
+
+.fonction p {
+  margin-top: 0.5rem;
+  color: var(--encre-douce);
+}
+
+/* ---------- Angle ---------- */
+
+.bloc--angle {
+  background: var(--surface);
 }
 
 /* ---------- Preuve ---------- */
 
-.bloc--preuve {
-  background: var(--fond-alt);
-  border-top: 0;
-}
-
 .citation blockquote p {
-  font-size: clamp(1.5rem, 5.6vw, 2.75rem);
+  font-size: clamp(1.5rem, 5.6vw, 2.5rem);
   line-height: 1.3;
   letter-spacing: -0.02em;
   font-weight: 650;
-  max-width: 26ch;
+  max-width: 28ch;
 }
 
 .citation figcaption {
@@ -262,35 +394,92 @@ p {
 
 /* ---------- Prix ---------- */
 
-.bloc--prix {
-  border-top: 0;
+.offres {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 1rem;
 }
 
-.prix {
+.offre {
+  padding: 1.75rem 1.5rem;
   border: 1px solid var(--trait);
   border-radius: 1rem;
-  background: #ffffff;
-  padding: 2rem 1.5rem;
-  box-shadow: 0 1px 2px rgba(21, 23, 15, 0.05), 0 18px 40px -24px rgba(21, 23, 15, 0.25);
+  background: var(--surface);
 }
 
-.prix__montant {
-  font-size: clamp(1.75rem, 5.2vw, 3rem);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+.offre--premium {
+  border-color: var(--accent);
+}
+
+.offre__nom {
+  font-size: 0.9375rem;
   font-weight: 700;
-  max-width: 14ch;
-}
-
-.prix__inclus {
-  margin-top: 1rem;
-  font-size: 1.125rem;
   color: var(--encre-douce);
 }
 
-.prix .bouton {
-  margin-top: 2rem;
-  width: 100%;
+.offre--premium .offre__nom {
+  color: var(--accent);
+}
+
+.offre__montant {
+  margin-top: 0.5rem;
+  font-size: 2.5rem;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.offre__montant span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--encre-douce);
+}
+
+.offre__detail {
+  margin-top: 0.75rem;
+  color: var(--encre-douce);
+}
+
+.etiquette {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--trait);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--encre-douce);
+  vertical-align: 0.1em;
+}
+
+.offre__liste {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.offre__liste li {
+  position: relative;
+  padding: 0.375rem 0 0.375rem 1.5rem;
+}
+
+.offre__liste li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.angle__textes > * + * {
+  margin-top: 1rem;
+}
+
+.offres {
+  align-items: start;
 }
 
 /* ---------- Questions fréquentes ---------- */
@@ -319,35 +508,10 @@ p {
   margin-top: 0.625rem;
 }
 
-/* ---------- Dernier appel ---------- */
+/* ---------- Lancement ---------- */
 
-.bloc--appel {
-  padding-bottom: 3rem;
-}
-
-.appel__phrase {
-  font-size: clamp(1.75rem, 5.2vw, 3rem);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  font-weight: 700;
-  max-width: 18ch;
-  text-wrap: balance;
-}
-
-.bloc--appel .bouton {
-  margin-top: 2rem;
-  width: 100%;
-}
-
-/* ---------- Liste d'attente : emplacement du futur formulaire ---------- */
-
-.liste-attente {
-  padding: 0 0 2rem;
-  scroll-margin-top: 5rem;
-}
-
-.liste-attente__emplacement {
-  min-height: 2rem;
+.bloc--appel .texte {
+  margin-top: 1.25rem;
 }
 
 /* ---------- Pied de page ---------- */
@@ -388,25 +552,10 @@ p {
   }
 
   .haut {
-    padding-top: 6rem;
+    padding-top: 5.5rem;
   }
 
-  .haut h1 {
-    max-width: 17ch;
-  }
-
-  .bloc__grille .texte {
-    font-size: 1.3125rem;
-    padding-top: 0.5rem;
-  }
-
-  .etapes li {
-    font-size: 1.25rem;
-  }
-
-  .haut .bouton,
-  .prix .bouton,
-  .bloc--appel .bouton {
+  .haut .bouton {
     width: auto;
   }
 
@@ -421,24 +570,20 @@ p {
     margin-top: 0;
   }
 
-  .etapes li:first-child {
-    padding-top: 0.25rem;
+  .bloc__grille .texte {
+    font-size: 1.3125rem;
+    padding-top: 0.5rem;
   }
 
-  .prix {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "montant bouton"
-      "inclus  bouton";
-    column-gap: 3rem;
-    align-items: center;
-    padding: 3rem;
+  .fonctions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
   }
 
-  .prix__montant { grid-area: montant; }
-  .prix__inclus { grid-area: inclus; }
-  .prix .bouton { grid-area: bouton; margin-top: 0; }
+  .offres {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 48rem;
+  }
 
   .faq {
     display: grid;
@@ -447,24 +592,22 @@ p {
   }
 
   .faq__item,
-  .faq__item:first-child {
+  .faq__item:first-child,
+  .faq__item + .faq__item {
     padding: 1.5rem 0 0;
     border-top: 2px solid var(--encre);
   }
+}
 
-  .faq__item + .faq__item {
-    border-top: 2px solid var(--encre);
+@media (min-width: 64rem) {
+  .haut__grille {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 4rem;
+    align-items: center;
   }
 
-  .bloc--appel .enveloppe {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 3rem;
-  }
-
-  .bloc--appel .bouton {
+  .arbre {
     margin-top: 0;
-    flex-shrink: 0;
   }
 }

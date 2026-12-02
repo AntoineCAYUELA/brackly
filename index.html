@@ -3,98 +3,159 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Créneli</title>
-  <meta name="theme-color" content="#f5f6f3">
-  <meta name="description" content="Il propose son créneau, un collègue le prend, vous validez en un clic. Sans changer votre planning.">
+  <title>Brackly, le bot de tournois Discord</title>
+  <meta name="theme-color" content="#0e1016">
+  <meta name="description" content="Ton tournoi Discord, sans tableur. Les joueurs s'inscrivent en un clic, l'arbre se met à jour tout seul, les scores sont confirmés par les deux joueurs.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="entete">
     <div class="enveloppe entete__ligne">
-      <p class="marque">Créneli</p>
-      <a class="bouton bouton--petit" href="#liste-attente">Prévenez-moi du lancement</a>
+      <p class="marque">Brackly</p>
+      <a class="bouton bouton--petit" href="#lancement">Être prévenu du lancement</a>
     </div>
   </header>
 
   <main>
 
     <section class="haut" aria-labelledby="titre-principal">
-      <div class="enveloppe">
-        <h1 id="titre-principal">Un employé absent&nbsp;? Remplacé et validé en deux minutes.</h1>
-        <p class="haut__sous-titre">Il propose son créneau, un collègue le prend, vous validez en un clic. Sans changer votre planning.</p>
-        <a class="bouton" href="#liste-attente">Prévenez-moi du lancement</a>
-      </div>
-    </section>
+      <div class="enveloppe haut__grille">
+        <div class="haut__texte">
+          <p class="surtitre">Le bot de tournois Discord</p>
+          <h1 id="titre-principal">Ton tournoi Discord, sans tableur.</h1>
+          <p class="haut__sous-titre">Les joueurs s’inscrivent en un clic, l’arbre se met à jour tout seul, les scores sont confirmés par les deux joueurs.</p>
+          <a class="bouton" href="#lancement">Être prévenu du lancement</a>
+        </div>
 
-    <section class="bloc bloc--probleme" aria-labelledby="titre-probleme">
-      <div class="enveloppe bloc__grille">
-        <h2 id="titre-probleme">Un échange de créneau, aujourd’hui, c’est dix messages.</h2>
-        <p class="texte">Votre employé demande dans le groupe WhatsApp. Trois collègues répondent, personne ne confirme. Vous recopiez le planning à la main, souvent la veille au soir.</p>
-      </div>
-    </section>
-
-    <section class="bloc bloc--solution" aria-labelledby="titre-solution">
-      <div class="enveloppe bloc__grille">
-        <h2 id="titre-solution">Trois étapes, deux minutes.</h2>
-        <ol class="etapes" role="list">
-          <li>Votre employé indique son créneau et le collègue qui le prend.</li>
-          <li>Vous recevez la demande complète.</li>
-          <li>Vous validez en un clic.</li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="bloc bloc--preuve" aria-label="La preuve">
-      <div class="enveloppe">
-        <figure class="citation">
-          <blockquote lang="en">
-            <p>«&nbsp;Anytime anyone wants to swap shifts or pick up hours the system invalidates it.&nbsp;»</p>
-          </blockquote>
-          <figcaption>Un employé de commerce, sur Reddit (r/Target), 2026.</figcaption>
+        <figure class="arbre" aria-label="Exemple d’arbre de tournoi à 4 joueurs">
+          <div class="arbre__tour">
+            <p class="arbre__titre">Demi-finales</p>
+            <div class="match">
+              <p class="match__joueur match__joueur--gagnant"><span>Kira</span><span class="score">2</span></p>
+              <p class="match__joueur"><span>Nox</span><span class="score">1</span></p>
+              <p class="match__etat">Confirmé par les deux joueurs</p>
+            </div>
+            <div class="match">
+              <p class="match__joueur"><span>Vega</span><span class="score">0</span></p>
+              <p class="match__joueur match__joueur--gagnant"><span>Toad</span><span class="score">2</span></p>
+              <p class="match__etat">Confirmé par les deux joueurs</p>
+            </div>
+          </div>
+          <div class="arbre__tour arbre__tour--finale">
+            <p class="arbre__titre">Finale</p>
+            <div class="match match--attente">
+              <p class="match__joueur"><span>Kira</span><span class="score">–</span></p>
+              <p class="match__joueur"><span>Toad</span><span class="score">–</span></p>
+              <p class="match__etat match__etat--attente">En attente du score</p>
+            </div>
+          </div>
+          <figcaption class="arbre__legende">Exemple d’arbre, mis à jour à chaque score confirmé.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="bloc bloc--prix" aria-label="Le prix">
+    <section class="bloc" aria-labelledby="titre-probleme">
+      <div class="enveloppe bloc__grille">
+        <h2 id="titre-probleme">Aujourd’hui, l’orga fait tout à la main.</h2>
+        <p class="texte">Un tableur pour les inscriptions, des messages éparpillés pour les scores, et toi qui recopies chaque résultat dans l’arbre.</p>
+      </div>
+    </section>
+
+    <section class="bloc" aria-labelledby="titre-solution">
       <div class="enveloppe">
-        <div class="prix">
-          <p class="prix__montant">1&nbsp;€ par employé et par mois.</p>
-          <p class="prix__inclus">Échanges illimités, sans engagement, rien à installer.</p>
-          <a class="bouton" href="#liste-attente">Prévenez-moi du lancement</a>
+        <h2 id="titre-solution">Trois choses, faites par le bot.</h2>
+        <ol class="fonctions" role="list">
+          <li class="fonction">
+            <h3>Inscription en un clic</h3>
+            <p>Un bouton sous le message du tournoi pour s’inscrire, puis un check-in avant le début.</p>
+          </li>
+          <li class="fonction">
+            <h3>Arbre automatique</h3>
+            <p>Élimination simple, double élimination ou poules. L’arbre se met à jour à chaque résultat.</p>
+          </li>
+          <li class="fonction">
+            <h3>Scores reportés par les joueurs</h3>
+            <p>Un joueur déclare le score, son adversaire confirme. En cas de désaccord, le match passe en litige chez les modos.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ANGLE : différenciation (validée le 02/12, voir analyse-tourneybot.md).
+         Ne changer que le h2 et les paragraphes .texte ci-dessous. -->
+    <section class="bloc bloc--angle" id="angle" aria-labelledby="titre-angle">
+      <div class="enveloppe bloc__grille">
+        <h2 id="titre-angle">Un score ne compte que quand les deux joueurs sont d’accord.</h2>
+        <div class="angle__textes">
+          <p class="texte">Ailleurs, un seul joueur reporte le score et l’arbre avance tout de suite. Avec Brackly, l’adversaire confirme d’abord. En cas de désaccord, ce sont tes modos qui tranchent, pas le premier qui a cliqué.</p>
+          <p class="texte">Et l’arbre s’affiche dans Discord, gratuitement, jusqu’à 16&nbsp;joueurs.</p>
+        </div>
+      </div>
+    </section>
+    <!-- /ANGLE -->
+
+    <section class="bloc bloc--preuve" aria-label="La preuve">
+      <div class="enveloppe">
+        <figure class="citation">
+          <blockquote lang="en" cite="https://www.reddit.com/r/DotA2/comments/1piaqn0/how_do_you_run_community_leagues_for_a_dota/">
+            <p>«&nbsp;If you’ve got, say, 20–100 players in a Discord and want to run…&nbsp;»</p>
+          </blockquote>
+          <figcaption>Un joueur qui cherche comment organiser une ligue communautaire, sur <a href="https://www.reddit.com/r/DotA2/comments/1piaqn0/how_do_you_run_community_leagues_for_a_dota/" rel="noopener">Reddit (r/DotA2)</a>, fin 2025.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="bloc" aria-labelledby="titre-prix">
+      <div class="enveloppe">
+        <h2 id="titre-prix">Gratuit jusqu’à 16&nbsp;joueurs, arbre dans Discord compris.</h2>
+        <div class="offres">
+          <div class="offre">
+            <p class="offre__nom">Gratuit</p>
+            <p class="offre__montant">0&nbsp;€</p>
+            <p class="offre__detail">Jusqu’à 16&nbsp;joueurs par tournoi. Inscription, arbre dans Discord et scores confirmés inclus.</p>
+          </div>
+          <div class="offre offre--premium">
+            <p class="offre__nom">Premium <span class="etiquette">Après le lancement</span></p>
+            <p class="offre__montant">2,99&nbsp;€ <span>par mois et par serveur</span></p>
+            <p class="offre__detail">Pour les orgas qui veulent gagner du temps&nbsp;:</p>
+            <ul class="offre__liste" role="list">
+              <li>Jusqu’à 128&nbsp;joueurs par tournoi</li>
+              <li>Ton tournoi de la semaine relancé en un clic</li>
+              <li>Rappels automatiques en message privé avant le check-in et chaque match</li>
+              <li>Équipes&nbsp;: duos et squads</li>
+              <li>Classement ELO et stats entre les tournois</li>
+              <li>Export des résultats</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="bloc bloc--faq" aria-label="Questions fréquentes">
+    <section class="bloc" aria-label="Questions fréquentes">
       <div class="enveloppe">
         <div class="faq">
           <div class="faq__item">
-            <h2 class="faq__q">Skello ou Homebase existent déjà. Pourquoi Créneli&nbsp;?</h2>
-            <p class="texte">Créneli fait une seule chose&nbsp;: les échanges. Vous gardez votre planning actuel.</p>
+            <h2 class="faq__q">Challonge ou Start.gg existent déjà. Pourquoi Brackly&nbsp;?</h2>
+            <p class="texte">Ils obligent tes joueurs à sortir de Discord. Avec Brackly, tout le tournoi reste sur ton serveur.</p>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">Faut-il installer quelque chose&nbsp;?</h2>
-            <p class="texte">Non. Créneli s’ouvre dans le navigateur du téléphone, comme un site.</p>
+            <h2 class="faq__q">Et si deux joueurs ne sont pas d’accord sur le score&nbsp;?</h2>
+            <p class="texte">Le match passe en litige et tes modos tranchent. Le reste du tournoi continue.</p>
           </div>
           <div class="faq__item">
-            <h2 class="faq__q">1&nbsp;€ par employé, c’est trop cher pour une PME&nbsp;?</h2>
-            <p class="texte">Pour 20&nbsp;salariés, c’est 20&nbsp;€ par mois. Moins qu’une heure de votre temps.</p>
+            <h2 class="faq__q">Faut-il savoir coder&nbsp;?</h2>
+            <p class="texte">Non. Tu ajoutes le bot à ton serveur, tu crées le tournoi, les joueurs font le reste.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="bloc bloc--appel" aria-label="Dernier appel">
+    <section class="bloc bloc--appel" id="lancement" aria-labelledby="titre-lancement">
       <div class="enveloppe">
-        <p class="appel__phrase">Le prochain échange de créneau, vous le validerez en un clic.</p>
-        <a class="bouton" href="#liste-attente">Prévenez-moi du lancement</a>
-      </div>
-    </section>
-
-    <section id="liste-attente" class="liste-attente">
-      <div class="enveloppe">
-        <div class="liste-attente__emplacement"></div>
+        <h2 id="titre-lancement">Brackly arrive bientôt.</h2>
+        <p class="texte">Le bot est construit en public cette semaine, étape par étape, sur LinkedIn. Le formulaire pour être prévenu du lancement ouvre très vite.</p>
+        <!-- Emplacement du futur formulaire (Formspree, jour 3). -->
       </div>
     </section>
 
@@ -102,7 +163,7 @@
 
   <footer class="pied">
     <div class="enveloppe">
-      <p class="marque">Créneli</p>
+      <p class="marque">Brackly</p>
     </div>
   </footer>
 
