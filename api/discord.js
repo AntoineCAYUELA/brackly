@@ -2,6 +2,7 @@
 import { verifierSignature } from '../lib/signature.js';
 import { creerGestionnaire } from '../lib/gestionnaire.js';
 import { stockageUpstash } from '../lib/stockage.js';
+import { clientDiscord } from '../lib/discord.js';
 
 let traiter;
 
@@ -37,7 +38,7 @@ export function creerRoute({ clePublique, obtenirTraitement }) {
 
 export const POST = creerRoute({
   clePublique: () => process.env.DISCORD_PUBLIC_KEY,
-  obtenirTraitement: () => (traiter ??= creerGestionnaire({ stockage: stockageUpstash() })),
+  obtenirTraitement: () => (traiter ??= creerGestionnaire({ stockage: stockageUpstash(), discord: clientDiscord() })),
 });
 
 export function GET() {
