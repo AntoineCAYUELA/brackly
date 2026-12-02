@@ -50,6 +50,7 @@ Détail : Pour les orgas qui veulent gagner du temps :
 - Équipes : duos et squads
 - Classement ELO et stats entre les tournois
 - Export des résultats
+Bouton : Passer à Premium (lien de paiement Stripe, mode test)
 
 ## Questions fréquentes
 Q : Challonge ou Start.gg existent déjà. Pourquoi Brackly ?
@@ -65,6 +66,12 @@ R : Non. Tu ajoutes le bot à ton serveur, tu crées le tournoi, les joueurs fon
 Titre de section : Brackly arrive bientôt.
 Texte : Le bot est construit en public cette semaine, étape par étape, sur LinkedIn. Le formulaire pour être prévenu du lancement ouvre très vite.
 Lien sur « sur LinkedIn » : https://www.linkedin.com/in/antoine-cayuela-100627422/
+
+## Page merci (merci.html, après le paiement)
+Surtitre : Brackly Premium
+Titre : Merci, ton abonnement Brackly Premium est actif.
+Texte : Les fonctions Premium arrivent après le lancement : on te prévient dès qu’elles sont prêtes.
+Bouton : Retour à l’accueil
 
 ## Pied de page
 Brackly

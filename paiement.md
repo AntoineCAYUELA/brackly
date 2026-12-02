@@ -1,0 +1,12 @@
+# Paiement : Brackly Premium
+
+## Flags
+
+- A3 · **Produit Stripe « Brackly Premium »** · abonnement **2,99 € par mois** (prix de idee.md et contenu.md) · lien de paiement en **mode test** : https://buy.stripe.com/test_eVq7sK8gR0LidLd3680co00 · **Managed Payments non coché**. · Vérifié par Claude le 02/12/2026 : le lien répond (page Stripe ouverte, code 200). Le produit, le prix et la case Managed Payments ont été configurés par moi dans le tableau de bord Stripe ; Claude ne les voit pas.
+- B4 · **Bouton + page merci** · bouton « Passer à Premium » ajouté en bas de la carte Premium de index.html (seule modification de la page, exception à la règle 1 autorisée pour cette tâche) · nouvelle page `merci.html` dans le style du site : « Merci, ton abonnement Brackly Premium est actif. », une ligne qui précise que les fonctions Premium arrivent après le lancement, et un lien « Retour à l’accueil ». Textes ajoutés à contenu.md.
+
+## À savoir
+- **Mode test** : le lien commence par `test_`, donc aucun vrai paiement n'est possible. Carte de test Stripe : `4242 4242 4242 4242`, n'importe quelle date future, n'importe quel code.
+- **Redirection après paiement** : pour que l'acheteur arrive sur la page merci, dans Stripe → *Liens de paiement* → ce lien → *Après le paiement* → « Ne pas afficher la page de confirmation, rediriger vers votre site » : `https://www.creneli.fr/merci.html`.
+- **Le bot ne sait pas encore qui est Premium** : aucune fonction Premium n'existe encore dans le bot (voir plan.md, « Plus tard »).
+- **Aucune clé Stripe** (`sk_…`, `pk_…`) dans le dépôt : le lien de paiement est public par nature, et ce n'est pas un secret.
