@@ -19,6 +19,6 @@
 
 ## À savoir
 - **Mode test** : le lien commence par `test_`, donc aucun vrai paiement n'est possible. Carte de test Stripe : `4242 4242 4242 4242`, n'importe quelle date future, n'importe quel code.
-- **Redirection après paiement** : pour que l'acheteur arrive sur la page merci, dans Stripe → *Liens de paiement* → ce lien → *Après le paiement* → « Ne pas afficher la page de confirmation, rediriger vers votre site » : `https://www.creneli.fr/merci.html`.
+- **Redirection après paiement** : pour que l'acheteur arrive sur la page merci, dans Stripe → *Liens de paiement* → ce lien → *Après le paiement* → « Ne pas afficher la page de confirmation, rediriger vers votre site » : `https://brackly.fr/merci.html`.
 - **Le bot ne sait pas encore qui est Premium** : aucune fonction Premium n'existe encore dans le bot (voir plan.md, « Plus tard »).
 - **Aucune clé Stripe** (`sk_…`, `pk_…`) dans le dépôt : le lien de paiement est public par nature, et ce n'est pas un secret.

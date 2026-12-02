@@ -110,7 +110,7 @@ Brackly ne tourne pas sur un ordinateur allumé jour et nuit. Discord appelle un
 
 | Élément | Où | À quoi ça sert |
 |---|---|---|
-| Le bot | Vercel, même projet que le site : `https://www.creneli.fr/api/discord` | Reçoit les clics et y répond |
+| Le bot | Vercel, même projet que le site (https://brackly.fr) : `https://brackly-bot.vercel.app/api/discord`, l'adresse enregistrée dans le portail Discord | Reçoit les clics et y répond |
 | La mémoire | Upstash Redis (connectée au projet Vercel, région Francfort) | Garde les tournois en cours (effacés 30 jours après le dernier clic) |
 | L'identité du bot | Discord Developer Portal, application « Brackly » | Nom, avatar, lien d'invitation, adresse ci-dessus |
 
@@ -121,7 +121,7 @@ Brackly ne tourne pas sur un ordinateur allumé jour et nuit. Discord appelle un
 **Mettre à jour le bot :** chaque modification envoyée sur la branche `main` de GitHub est mise en ligne automatiquement par Vercel, en moins d'une minute.
 
 **Si le bot ne répond plus :**
-1. Ouvre `https://www.creneli.fr/api/discord` dans un navigateur. Tu dois lire « Brackly est en ligne ».
+1. Ouvre `https://brackly-bot.vercel.app/api/discord` dans un navigateur. Tu dois lire « Brackly est en ligne ».
 2. Si ce n'est pas le cas, regarde le dernier déploiement dans Vercel (onglet *Deployments*).
 3. Si le token du bot a été changé dans le portail Discord, mets la nouvelle valeur dans Vercel et dans `.env`.
 

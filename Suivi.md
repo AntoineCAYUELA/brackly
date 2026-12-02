@@ -10,7 +10,8 @@ tags: [brackly, hackathon, bts-sio]
 Notes liées : [[idee]] · [[contenu]] · [[plan]] · [[paiement]] · [[README]]
 
 > [!note] Pivot du 02/12/2026
-> Le projet s'appelait Créneli (échanges de créneaux) jusqu'au jour 2. Le 02/12, pivot vers **Brackly**, le bot de tournois Discord. Adresses : `www.creneli.fr` (site + bot, toujours actif) et `brackly-bot.vercel.app` (adresse Vercel du projet).
+> Le projet s'appelait Créneli (échanges de créneaux) jusqu'au jour 2. Le 02/12, pivot vers **Brackly**, le bot de tournois Discord. Site : `https://brackly.fr` (redirige vers `www.brackly.fr`).
+> **Interactions Endpoint URL Discord : `https://brackly-bot.vercel.app/api/discord`** (vérifié le 02/12 : le bot y répond, alors que www.creneli.fr redirige vers brackly).
 
 ## Jour 2 (01/12) : la page en ligne
 
@@ -54,11 +55,16 @@ Notes liées : [[idee]] · [[contenu]] · [[plan]] · [[paiement]] · [[README]]
 - [x] Renommage : Créneli → Brackly dans les notes, dépôt GitHub renommé « brackly » · `9b0c2c4`
 - [x] Adresse Vercel : `creneli.vercel.app` → `brackly-bot.vercel.app` (vérifiée : même site, bot en ligne, requête non signée refusée)
 
-## Migration Brackly : reste à faire
+## Migration Brackly
 
-- [ ] Acheter le domaine **brackly.fr**, puis le brancher sur Vercel (et changer l'adresse du bot dans le portail Discord)
-- [ ] Retirer `creneli.vercel.app` du projet Vercel (elle répond encore)
-- [ ] Renommer le produit Stripe (nom affiché sur la page de paiement)
+Fait :
+- [x] Acheter le domaine **brackly.fr**
+- [x] brackly.fr relié à Vercel ; creneli.fr, www.creneli.fr et creneli.vercel.app redirigent en 308 vers www.brackly.fr ; app Discord renommée Brackly
+- [x] Liens creneli.fr remplacés par https://brackly.fr dans la page, le README et la note de redirection Stripe ([[paiement]])
+
+À faire :
+- [ ] Renommer le produit Stripe + libellé sur le relevé bancaire : BRACKLY
+- [ ] Mettre la success URL du lien de paiement sur `https://brackly.fr/merci.html` dans le tableau de bord Stripe
 - [ ] Vercel Hobby = usage non commercial : passer sur Vercel Pro ou héberger ailleurs avant que le Premium devienne payant
 
 ## Plus tard (voir [[plan]])
