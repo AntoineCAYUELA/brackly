@@ -64,6 +64,7 @@ R : Non. Tu ajoutes le bot à ton serveur, tu crées le tournoi, les joueurs fon
 ## Lancement
 Titre de section : Brackly arrive bientôt.
 Texte : Le bot est construit en public cette semaine, étape par étape, sur LinkedIn. Le formulaire pour être prévenu du lancement ouvre très vite.
+Lien sur « sur LinkedIn » : https://www.linkedin.com/in/antoine-cayuela-100627422/
 
 ## Pied de page
 Brackly
