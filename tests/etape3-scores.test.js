@@ -182,3 +182,24 @@ test('arbre supprimé du salon : le bot le reposte et retient le nouveau message
   assert.equal(discord.appels.at(-1).type, 'envoyer');
   assert.equal(JSON.parse(await stockage.lire(SALON)).messageId, 'nouveau1');
 });
+
+test('E1 : le score déclaré se lit sans ambiguïté, gagnant nommé (joueur b déclare sa victoire)', async () => {
+  const ctx = await tournoiLance(2);
+  const m = (await ctx.lireT()).tours[0][0];
+  const decl = await declarer(ctx, Number(m.b), 2, 0); // b : « 2 pour moi, 0 pour toi »
+  const texte = decl.data.content;
+  assert.ok(texte.includes(`victoire de **J${m.b}**`), texte);
+  assert.ok(texte.includes(`J${m.a} 0–2 **J${m.b}**`), texte);
+  assert.doesNotMatch(texte, /déclare \*\*0–2\*\*/);
+  // Le même format dans le litige et dans le refus « déjà déclaré ».
+  const litige = await ctx.traiter(clic(membre(Number(m.a)), trouverBouton(decl, 'Contester')));
+  assert.ok(litige.data.content.includes(`victoire de **J${m.b}**`), litige.data.content);
+});
+
+test('E1 : refus « déjà déclaré » avec le gagnant nommé', async () => {
+  const ctx = await tournoiLance(2);
+  const m = (await ctx.lireT()).tours[0][0];
+  await declarer(ctx, Number(m.b), 2, 1);
+  const r = await ctx.traiter(clic(membre(Number(m.a)), ctx.idScore, 'arbre1'));
+  assert.ok(r.data.content.includes(`victoire de **J${m.b}**`), r.data.content);
+});
