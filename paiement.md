@@ -4,6 +4,8 @@
 
 - A3 · **Produit Stripe « Brackly Premium »** · abonnement **2,99 € par mois** (prix de idee.md et contenu.md) · lien de paiement en **mode test** : https://buy.stripe.com/test_eVq7sK8gR0LidLd3680co00 · **Managed Payments non coché**. · Vérifié par Claude le 02/12/2026 : le lien répond (page Stripe ouverte, code 200). Le produit, le prix et la case Managed Payments ont été configurés par moi dans le tableau de bord Stripe ; Claude ne les voit pas.
 - B4 · **Bouton + page merci** · bouton « Passer à Premium » ajouté en bas de la carte Premium de index.html (seule modification de la page, exception à la règle 1 autorisée pour cette tâche) · nouvelle page `merci.html` dans le style du site : « Merci, ton abonnement Brackly Premium est actif. », une ligne qui précise que les fonctions Premium arrivent après le lancement, et un lien « Retour à l’accueil ». Textes ajoutés à contenu.md.
+- B5 · **Paiement test réussi** · avec la carte de test `4242 4242 4242 4242` · la redirection vers `merci.html` fonctionne.
+- A4 · **2 refus compris** · `4000 0000 0000 0002` = carte refusée (`generic_decline`) ; `4000 0000 0000 9995` = fonds insuffisants (`insufficient_funds`). C'est la banque du client qui refuse le paiement, pas Stripe ni Brackly. En mode test, Stripe simule la réponse de la banque selon le numéro de carte utilisé.
 
 ## À savoir
 - **Mode test** : le lien commence par `test_`, donc aucun vrai paiement n'est possible. Carte de test Stripe : `4242 4242 4242 4242`, n'importe quelle date future, n'importe quel code.
