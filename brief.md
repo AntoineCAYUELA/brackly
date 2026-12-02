@@ -1,5 +1,7 @@
 # Brief : page d'accueil de Créneli
 
+> Archive : ce brief date d'avant le pivot du 02/12/2026. Le projet s'appelle désormais **Brackly** (bot de tournois Discord) ; voir [[idee]] et [[contenu]].
+
 ## Contexte
 Créneli sert aux échanges de créneaux entre collègues d'une petite équipe à temps partiel. L'employé propose son créneau, un collègue le prend, et le manager reçoit une demande complète à valider.
 

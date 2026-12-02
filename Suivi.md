@@ -1,33 +1,62 @@
 ---
-projet: Créneli
-tp: Hackathon startup, jour 2 (la page en ligne)
-objectif: fini vers 16h30, priorité à la mise en ligne
-tags: [creneli, hackathon, bts-sio]
+projet: Brackly
+tp: Hackathon startup, jours 2 et 3 (la page en ligne, puis le bot)
+objectif: un bot Discord de tournois utilisable par de vrais serveurs, montré au jury lundi
+tags: [brackly, hackathon, bts-sio]
 ---
 
-# Suivi Créneli
+# Suivi Brackly
 
-Notes liées : [[idee]] · [[contenu]]
+Notes liées : [[idee]] · [[contenu]] · [[plan]] · [[paiement]] · [[README]]
 
-## Fait
+> [!note] Pivot du 02/12/2026
+> Le projet s'appelait Créneli (échanges de créneaux) jusqu'au jour 2. Le 02/12, pivot vers **Brackly**, le bot de tournois Discord. Les URL `creneli.fr` et `creneli.vercel.app` restent actives.
+
+## Jour 2 (01/12) : la page en ligne
 
 - [x] B1 : retours recueillis
-- [x] B2 : nom choisi, **Créneli**
+- [x] B2 : nom choisi (Créneli, remplacé par Brackly au jour 3)
 - [x] D1 : classes visées (42)
 - [x] B3 : [[contenu]] rédigé
 	- [ ] reste le test des 5 secondes
-
-## À faire, après-midi (priorité à la mise en ligne)
-
-- [ ] A1 : première version de la page + commit
-- [ ] E1 : relecture multi-agents
+- [x] A1 : première version de la page + commit · `09c2a4f` (FLAG-A1-09c2a4f)
+- [x] E1 : relecture multi-agents · `85b5fa2`
+- [x] A2 : GitHub + Vercel + domaine creneli.fr · `d848c55`
 - [ ] B4 : retouches, consignées dans [[recette]]
-- [ ] B5 : identité visuelle + vérification mobile
-- [ ] C1 / D2 : formulaire Formspree branché
-- [ ] A2 : GitHub + Vercel + domaine creneli.fr (OVH, sans hébergement)
-- [ ] B6 : recette par un autre groupe
-- [ ] B7 : post LinkedIn avec le lien
-	- post du jour 1 en cours de publication
+	- retouches faites : `1787a94` (hiérarchie mobile), `89202e4` (espaces insécables) ; la note [[recette]] n'existe pas dans le dossier
+- [ ] B5 : identité visuelle + vérification mobile (à confirmer)
+- [ ] C1 / D2 : formulaire Formspree branché (pas encore : la page dit « le formulaire ouvre très vite »)
+- [ ] B6 : recette par un autre groupe (à confirmer)
+- [ ] B7 : post LinkedIn avec le lien (à confirmer)
 
-> [!tip] Objectif
-> Page en ligne sur creneli.fr avant 16h30. Si le temps manque, A2 passe avant B5 et B6.
+## Jour 3 (02/12) : pivot Brackly, le bot, le paiement
+
+- [x] Pivot : page Brackly (angle « score confirmé », Premium 2,99 €) · `15f8a08`
+- [x] Partage LinkedIn, favicon, [[contenu]] Brackly · `6a7568e` · lien LinkedIn · `2ca0875`
+- [x] Règles du projet dans CLAUDE.md · `799a91f`
+- [x] B1 : mémoire du projet · `6c6ad1d`
+- [x] D1 : flags des skills (grill-me, Stripe, HyperFrames) dans [[plan]] · `ebab589`
+- [x] Phase 2 : [[plan]] du bot v1 · `e9cc2e8`
+- [x] A1 : bot v1, 3 étapes validées dans un vrai serveur Discord · FLAG-A1 : 3 étapes · `42339c4`
+	- [x] Étape 1 : inscription en un clic · `fcdad4f`
+	- [x] Étape 2 : check-in, lancement, arbre en texte · `329f0a1`
+	- [x] Étape 3 : score confirmé par les deux joueurs, litiges · `2da2e99`
+	- [x] Mise en ligne sur Vercel (Francfort) · `415f50f`, `4e460e7`
+	- [x] [[README]] pour non-codeurs, étapes 4 à 6 reportées · `42339c4`
+- [x] A3 : produit Stripe « Brackly Premium » 2,99 €/mois, lien de paiement test, Managed Payments non coché · noté dans [[paiement]] · `5e460a2`
+- [x] B4 : bouton « Passer à Premium » + page merci · `5e460a2`
+- [x] B5 : paiement test réussi (4242…), redirection vers merci.html · `9f6c505`
+- [x] A4 : 2 refus compris (generic_decline, insufficient_funds) · `9f6c505`
+- [x] D2 : commission Stripe ≈ 0,32 € sur 2,99 €, reste ≈ 2,67 € par abonné · `7b11338`, `47bd20c`
+- [x] C2 : aucun secret dans le dépôt ni l'historique · `b6d08c8`
+- [x] E1 : 4 agents testeurs, 2 bloquants corrigés · `fa68bac`, `955091c`, tableau dans [[plan]] · `c81c81b`
+	- [ ] tester les 2 correctifs dans le vrai serveur Discord (règle 6 de CLAUDE.md)
+- [x] Renommage : Créneli → Brackly dans les notes, dépôt GitHub renommé « brackly »
+
+## Plus tard (voir [[plan]])
+
+- [ ] Étape 4 : image de l'arbre
+- [ ] Étape 5 : poules
+- [ ] Étape 6 : double élimination
+- [ ] Décisions vitrine : lien d'invitation du bot, promesse « poules / double élimination », check-in présenté comme obligatoire
+- [ ] Vercel Hobby = usage non commercial : à régler avant que le Premium devienne payant
