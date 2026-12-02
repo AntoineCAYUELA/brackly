@@ -10,7 +10,7 @@ tags: [brackly, hackathon, bts-sio]
 Notes liées : [[idee]] · [[contenu]] · [[plan]] · [[paiement]] · [[README]]
 
 > [!note] Pivot du 02/12/2026
-> Le projet s'appelait Créneli (échanges de créneaux) jusqu'au jour 2. Le 02/12, pivot vers **Brackly**, le bot de tournois Discord. Les URL `creneli.fr` et `creneli.vercel.app` restent actives.
+> Le projet s'appelait Créneli (échanges de créneaux) jusqu'au jour 2. Le 02/12, pivot vers **Brackly**, le bot de tournois Discord. Adresses : `www.creneli.fr` (site + bot, toujours actif) et `brackly-bot.vercel.app` (adresse Vercel du projet).
 
 ## Jour 2 (01/12) : la page en ligne
 
@@ -51,7 +51,15 @@ Notes liées : [[idee]] · [[contenu]] · [[plan]] · [[paiement]] · [[README]]
 - [x] C2 : aucun secret dans le dépôt ni l'historique · `b6d08c8`
 - [x] E1 : 4 agents testeurs, 2 bloquants corrigés · `fa68bac`, `955091c`, tableau dans [[plan]] · `c81c81b`
 	- [ ] tester les 2 correctifs dans le vrai serveur Discord (règle 6 de CLAUDE.md)
-- [x] Renommage : Créneli → Brackly dans les notes, dépôt GitHub renommé « brackly »
+- [x] Renommage : Créneli → Brackly dans les notes, dépôt GitHub renommé « brackly » · `9b0c2c4`
+- [x] Adresse Vercel : `creneli.vercel.app` → `brackly-bot.vercel.app` (vérifiée : même site, bot en ligne, requête non signée refusée)
+
+## Migration Brackly : reste à faire
+
+- [ ] Acheter le domaine **brackly.fr**, puis le brancher sur Vercel (et changer l'adresse du bot dans le portail Discord)
+- [ ] Retirer `creneli.vercel.app` du projet Vercel (elle répond encore)
+- [ ] Renommer le produit Stripe (nom affiché sur la page de paiement)
+- [ ] Vercel Hobby = usage non commercial : passer sur Vercel Pro ou héberger ailleurs avant que le Premium devienne payant
 
 ## Plus tard (voir [[plan]])
 
@@ -59,4 +67,3 @@ Notes liées : [[idee]] · [[contenu]] · [[plan]] · [[paiement]] · [[README]]
 - [ ] Étape 5 : poules
 - [ ] Étape 6 : double élimination
 - [ ] Décisions vitrine : lien d'invitation du bot, promesse « poules / double élimination », check-in présenté comme obligatoire
-- [ ] Vercel Hobby = usage non commercial : à régler avant que le Premium devienne payant
