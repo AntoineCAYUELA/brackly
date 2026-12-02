@@ -51,7 +51,7 @@ Dans le salon de ton choix, tape :
 Tu peux aussi remplir **jeu** (ex. Rocket League) et **format** (BO1, BO3, BO5). Le message du tournoi apparaît avec la liste des inscrits.
 
 ### 2. Les inscriptions (les joueurs)
-Chaque joueur touche **« S'inscrire / Se désinscrire »**. Un deuxième clic le désinscrit. Les inscriptions ferment automatiquement à 16 joueurs.
+Chaque joueur touche **« S'inscrire »**. Toucher le bouton une deuxième fois ne change rien : le joueur reste inscrit, et Brackly le lui confirme en message privé. Pour se retirer, il touche **« Se désinscrire »**. Les inscriptions ferment automatiquement à 16 joueurs.
 
 ### 3. Le check-in (facultatif, l'orga puis les joueurs)
 Juste avant de commencer, l'orga touche **« Ouvrir le check-in »**. Les inscrits touchent **« Je suis là »**. Au lancement, seuls les joueurs présents entrent dans l'arbre : fini les absents qui bloquent un match.

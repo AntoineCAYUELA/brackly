@@ -54,7 +54,7 @@ test('/tournoi crée le message avec le bouton d’inscription', async () => {
   assert.ok(trouverBouton(r, 'S’inscrire'));
 });
 
-test('inscription en un clic, puis désinscription au 2e clic', async () => {
+test('inscription en un clic, désinscription avec son propre bouton', async () => {
   const { traiter } = nouveauBot();
   const r = await traiter(commande(orga, { nom: 'Test' }));
   const insc = trouverBouton(r, 'S’inscrire');
@@ -64,7 +64,7 @@ test('inscription en un clic, puis désinscription au 2e clic', async () => {
   assert.equal(r1.data.embeds[0].fields[0].name, 'Inscrits (1/16)');
   assert.match(r1.data.embeds[0].fields[0].value, /Kira/);
 
-  const r2 = await traiter(clic(membre(2, { nom: 'Kira' }), insc));
+  const r2 = await traiter(clic(membre(2, { nom: 'Kira' }), trouverBouton(r, 'Se désinscrire')));
   assert.equal(r2.data.embeds[0].fields[0].name, 'Inscrits (0/16)');
 });
 
@@ -133,4 +133,40 @@ test('un pseudo avec de la mise en forme ne casse pas le message', async () => {
   const insc = trouverBouton(await traiter(commande(orga, { nom: 'Test' })), 'S’inscrire');
   const r = await traiter(clic(membre(2, { nom: '**Gros** _pseudo_' }), insc));
   assert.match(r.data.embeds[0].fields[0].value, /\\\*\\\*Gros\\\*\\\* \\_pseudo\\_/);
+});
+
+test('E1 : double clic ou clics simultanés sur S’inscrire : toujours inscrit, une seule fois', async () => {
+  const { traiter, stockage } = nouveauBot();
+  const r = await traiter(commande(orga, { nom: 'Test' }));
+  const insc = trouverBouton(r, 'S’inscrire');
+  await Promise.all([traiter(clic(membre(2), insc)), traiter(clic(membre(2), insc))]);
+  const deuxieme = await traiter(clic(membre(2), insc));
+  assert.ok(estPrive(deuxieme));
+  assert.match(deuxieme.data.content, /déjà inscrit/);
+  const t = JSON.parse(await stockage.lire('200'));
+  assert.deepEqual(t.joueurs.map((j) => j.id), ['2']);
+});
+
+test('E1 : Se désinscrire est un bouton à part, et prévient si on n’était pas inscrit', async () => {
+  const { traiter } = nouveauBot();
+  const r = await traiter(commande(orga, { nom: 'Test' }));
+  const desinsc = trouverBouton(r, 'Se désinscrire');
+  assert.ok(estPrive(await traiter(clic(membre(2), desinsc))));
+  await traiter(clic(membre(2), trouverBouton(r, 'S’inscrire')));
+  const retire = await traiter(clic(membre(2), desinsc));
+  assert.equal(retire.type, 7);
+  assert.equal(retire.data.embeds[0].fields[0].name, 'Inscrits (0/16)');
+});
+
+test('E1 : pendant le check-in, un présent qui reclique sur S’inscrire reste inscrit et présent', async () => {
+  const { traiter, stockage } = nouveauBot();
+  const r = await traiter(commande(orga, { nom: 'Test' }));
+  const insc = trouverBouton(r, 'S’inscrire');
+  await traiter(clic(membre(2), insc));
+  const ouvert = await traiter(clic(orga, trouverBouton(r, 'Ouvrir le check-in')));
+  await traiter(clic(membre(2), trouverBouton(ouvert, 'Je suis là')));
+  await traiter(clic(membre(2), insc));
+  const t = JSON.parse(await stockage.lire('200'));
+  assert.deepEqual(t.joueurs.map((j) => j.id), ['2']);
+  assert.deepEqual(t.presents, ['2']);
 });

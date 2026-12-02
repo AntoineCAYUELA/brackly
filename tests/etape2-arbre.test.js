@@ -2,14 +2,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { creerGestionnaire } from '../lib/gestionnaire.js';
 import { stockageMemoire } from '../lib/stockage.js';
-import { creerTournoi, basculerInscription, lancer, ordrePlaces, STATUT } from '../lib/tournoi.js';
+import { creerTournoi, inscrire, lancer, ordrePlaces, STATUT } from '../lib/tournoi.js';
 import { membre, commande, clic, trouverBouton, estPrive } from './aide.js';
 
 const orga = membre(1, { nom: 'Orga' });
 
 function tournoiAvec(n, aleatoire = Math.random) {
   const t = creerTournoi({ id: 't', salonId: 's', serveurId: 'g', nom: 'T', orgaId: '1' });
-  for (let i = 0; i < n; i++) basculerInscription(t, { id: `j${i}`, nom: `J${i}` });
+  for (let i = 0; i < n; i++) inscrire(t, { id: `j${i}`, nom: `J${i}` });
   return lancer(t, aleatoire).tournoi;
 }
 
