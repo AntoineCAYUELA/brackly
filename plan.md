@@ -91,3 +91,39 @@ Reportées le 02/12/2026 (décision produit), dans cet ordre :
 - Appel de l'adresse déployée avec une fausse signature : elle doit être refusée (401).
 - Comparaison de la page vitrine (index.html et style.css) avant et après déploiement : identiques.
 - Test réel dans le serveur Discord de test, avec 2 comptes et depuis un téléphone. Je ne dis « terminé » qu'après ce test.
+
+### E1 · Tests par 4 agents (02/12/2026)
+3 testeurs en parallèle : (T1) un orga qui découvre Brackly sur téléphone, avec la page, le README et le lien d'invitation ; (T2) un joueur qui s'inscrit, joue et conteste, en simulation complète ; (T3) un testeur qui cherche à casser le bot (faux clics, clics simultanés, entrées piégées, 200 tournois joués au hasard). Puis un 4e agent vérificateur a contrôlé chaque remarque dans le code et l'a classée.
+
+**Bilan : 2 bloquants (corrigés), 14 mineurs, 9 faux problèmes.**
+
+| # | Remarque | Verdict | Suite |
+|---|---|---|---|
+| T2-1 | Score affiché dans l'ordre de l'arbre : « Nox déclare 0–2 » alors que Nox a gagné. Risque de confirmer sa propre élimination | **bloquant** | ✅ corrigé (commit `fa68bac`) : « Kira 0–2 **Nox** → victoire de **Nox** » |
+| T1-6 / T2-6 / T3-1 | Un double clic sur « S'inscrire / Se désinscrire » désinscrit sans prévenir, y compris un joueur présent au check-in | **bloquant** | ✅ corrigé (commit `955091c`) : boutons « S'inscrire » et « Se désinscrire » séparés, un reclic ne change rien |
+| T3-2 | Formulaire forgé : score déclaré sur un match dont l'adversaire n'est pas connu (client modifié nécessaire) | mineur | à corriger (1 ligne dans `declarerScore`) |
+| T3-5 | Discord très lent : réponse > 3 s, « Échec de l'interaction » alors que le score est enregistré | mineur | à voir |
+| T3-8b | 16 pseudos spécialement construits : liste > 1024 caractères, message refusé par Discord (598 avec des pseudos réalistes) | mineur | à corriger (couper la liste) |
+| T1-7 | Nom du tournoi coupé à 64 caractères (80 acceptés), `\` orphelin possible | mineur | à corriger |
+| T1-5 | « Annuler (orga) » sans confirmation, irréversible | mineur | **décision produit** |
+| T1-4 | Les modos ont rarement « Gérer le serveur » | mineur | **décision produit** (qui est modo ?) |
+| T2-2 / T2-8 | Personne n'est mentionné au lancement, au tour suivant, ni le perdant d'un match tranché | mineur | **décision produit** (rappels en MP = Premium) |
+| T2-3 | Litige : pas de marche à suivre, seul l'orga est mentionné | mineur | **décision produit** |
+| T2-5 | Même message pour exempt, éliminé ou en attente d'adversaire | mineur | à améliorer |
+| T2-7 | Score corrigé : l'ancien message n'est pas barré (ses boutons sont bien désactivés) | mineur | à améliorer |
+| T1-1 | Aucun lien d'invitation sur la page vitrine (seulement dans le README) | mineur (vitrine) | **décision du fondateur** (page vitrine) |
+| T1-2 | La page promet double élimination et poules | mineur (connu) | **décision du fondateur** (page vitrine) |
+| T1-9 | Petits écarts de libellés ; la page présente le check-in comme systématique | mineur | **décision du fondateur** (page vitrine) |
+| T3-4 | « Trop de clics » quand Redis met 100 ms à répondre | faux problème | à 20 ms (latence réaliste à Francfort) : 16/16 inscrits |
+| T1-3 | Bouton Premium vers Stripe en mode test | faux problème | ajouté à la demande du fondateur |
+| T1-8 | Boutons des modos visibles par tous | faux problème | Discord ne peut pas masquer un bouton selon la personne ; réponse privée |
+| T2-4 | Adversaire silencieux : le joueur ne peut rien faire seul | faux problème | choix assumé (déblocage à la main par un modo) |
+| T2-9 | Erreur de saisie : il faut tout retaper | faux problème | 2 champs de 2 chiffres |
+| T3-3 | L'orga-joueur tranche son propre match | faux problème | déjà noté dans « Plus tard », affiché « Tranché par X » |
+| T3-6 | Boutons des modos encore actifs après annulation | faux problème | le clic final est refusé |
+| T3-7 | Clic sans `member` : erreur interne | faux problème | la commande n'existe que dans un serveur ; la route répond quand même |
+| T3-8c | `custom_id` forgés, horodatage rejoué | faux problème | réservé aux modos ou protégé par `version` ; HTTPS empêche l'interception |
+
+Ce qui a tenu face au testeur T3 : boutons d'anciens tournois ou d'autres salons, actions et matchs forgés, auto-confirmation, clics simultanés (40 inscriptions pour 16 places, deux modos qui tranchent en même temps), scores piégés (`-1`, `1e1`, chiffres arabes), pseudos piégés (@everyone, mise en forme), requêtes non signées, et 200 tournois joués au hasard sans aucune incohérence.
+
+Tests après correction : **47 tests automatiques, tous verts** (3 lancements de suite) ; le script du testeur T3 (double clic simultané) passe.
