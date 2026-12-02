@@ -1,0 +1,13 @@
+{
+  "name": "brackly",
+  "private": true,
+  "description": "Brackly, le bot de tournois Discord",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "commandes": "node --env-file=.env scripts/enregistrer-commandes.js"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.41.1"
+  }
+}
