@@ -15,7 +15,7 @@ Brackly, un bot Discord de tournois, en version 1 :
 - un **arbre automatique** en élimination simple (2 à 16 joueurs, tirage au sort, exempts automatiques), affiché en message texte mis à jour en place ;
 - un **score confirmé par les deux joueurs**, avec litige tranché par les modos.
 
-Ensuite, dans cet ordre (choix A) : **image de l'arbre**, puis le format **poules**, puis la **double élimination**.
+Ensuite, dans cet ordre (choix A) : **image de l'arbre**, puis le format **poules**, puis la **double élimination**. Reportées : voir « Plus tard » plus bas.
 Hors version 1 : tout le Premium, l'ELO, les rappels en MP, les équipes, la validation automatique après délai, les têtes de série.
 
 ### 2. Les commandes et les écrans (dans Discord)
@@ -64,16 +64,27 @@ Limites gratuites vérifiées le 02/12/2026 (elles peuvent changer) :
 ### 6. Les étapes
 Pendant ta pause, je construis les étapes 1 à 3 et je les contrôle avec les tests automatiques (un commit par étape). Je m'arrête quand il faut tes comptes. Ensuite, les contrôles réels se font avec toi dans Discord.
 
+| # | Étape | Ton contrôle (moins d'une minute) | État |
+|---|---|---|---|
+| 1 | **Fondations + inscription** : adresse sécurisée, `/tournoi`, S'inscrire/Se désinscrire, plafond 16, Annuler | Sur ton téléphone, tape `/tournoi nom:Test`, clique sur S'inscrire : ton nom apparaît (1/16). Ouvre la page vitrine : elle est inchangée. | ✅ validée en réel (02/12/2026) |
+| 2 | **Check-in + lancement + arbre texte** : tirage au sort, exempts | Ouvre le check-in, clique sur Je suis là avec 2 comptes, puis Lancer : l'arbre s'affiche avec ⏳. | ✅ validée en réel (02/12/2026) |
+| 3 | **Scores confirmés + litiges + vainqueur** | Déclare 2-1, l'autre compte confirme : ✅ et 🏆. Refais-le en contestant : ⚠️, puis tranche avec Victoire de X. | ✅ validée en réel (02/12/2026) |
+
+Bot en ligne : `https://www.creneli.fr/api/discord`. Phase 4 (finitions) non faite : décision du 02/12/2026 de passer directement à la phase 5 (README.md).
+
+### Plus tard
+Reportées le 02/12/2026 (décision produit), dans cet ordre :
+
 | # | Étape | Ton contrôle (moins d'une minute) |
 |---|---|---|
-| 1 | **Fondations + inscription** : adresse sécurisée, `/tournoi`, S'inscrire/Se désinscrire, plafond 16, Annuler | Sur ton téléphone, tape `/tournoi nom:Test`, clique sur S'inscrire : ton nom apparaît (1/16). Ouvre la page vitrine : elle est inchangée. |
-| 2 | **Check-in + lancement + arbre texte** : tirage au sort, exempts | Ouvre le check-in, clique sur Je suis là avec 2 comptes, puis Lancer : l'arbre s'affiche avec ⏳. |
-| 3 | **Scores confirmés + litiges + vainqueur** | Déclare 2-1, l'autre compte confirme : ✅ et 🏆. Refais-le en contestant : ⚠️, puis tranche avec Victoire de X. |
 | 4 | **Image de l'arbre** sous le message texte | L'image s'affiche sous l'arbre et reste lisible sur ton téléphone. |
 | 5 | **Format poules** (choix du format dans `/tournoi`) | Tournoi en poules à 3 ou 4 joueurs : le classement se met à jour après chaque score confirmé. |
 | 6 | **Double élimination** | Tournoi à 4 joueurs : le perdant du 1er match apparaît dans l'arbre des perdants. |
 
-Puis la phase 4 (5 finitions maximum) et la phase 5 (README.md pour quelqu'un qui ne code pas).
+À garder en tête aussi :
+- La page vitrine annonce déjà « double élimination ou poules » : écart avec le bot tant que les étapes 5 et 6 ne sont pas faites.
+- Quand l'orga joue dans son propre tournoi, il peut trancher son propre litige (affiché « Tranché par X »). À revoir si ça pose problème.
+- Vercel Hobby = usage non commercial : à régler avant que le Premium devienne payant.
 
 ### Vérification de bout en bout
 - `npm test` : simulation complète de tournois de 2, 3, 5, 8 et 16 joueurs, avec litige, joueur silencieux et clics interdits.
