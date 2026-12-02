@@ -6,6 +6,8 @@
 - B4 · **Bouton + page merci** · bouton « Passer à Premium » ajouté en bas de la carte Premium de index.html (seule modification de la page, exception à la règle 1 autorisée pour cette tâche) · nouvelle page `merci.html` dans le style du site : « Merci, ton abonnement Brackly Premium est actif. », une ligne qui précise que les fonctions Premium arrivent après le lancement, et un lien « Retour à l’accueil ». Textes ajoutés à contenu.md.
 - B5 · **Paiement test réussi** · avec la carte de test `4242 4242 4242 4242` · la redirection vers `merci.html` fonctionne.
 - A4 · **2 refus compris** · `4000 0000 0000 0002` = carte refusée (`generic_decline`) ; `4000 0000 0000 9995` = fonds insuffisants (`insufficient_funds`). C'est la banque du client qui refuse le paiement, pas Stripe ni Brackly. En mode test, Stripe simule la réponse de la banque selon le numéro de carte utilisé.
+- D2 · **Commission Stripe** · carte EEE standard : 1,5 % + 0,25 € → **0,29 €** sur 2,99 € · reste **≈ 2,70 € par mois et par abonné** (frais ≈ 9,9 %).
+  - **[À VÉRIFIER]** Un abonnement passe par Stripe Billing, qui prendrait en plus ~0,7 % du montant (≈ 0,02 €), d'après un guide tiers (Indy, août 2025) ; ce taux n'apparaît pas dans la page des tarifs Stripe consultée le 02/12/2026. S'il s'applique : ≈ 0,32 € de frais, reste ≈ 2,67 € (≈ 10,6 %). À confirmer sur stripe.com/fr/pricing.
 
 ## À savoir
 - **Mode test** : le lien commence par `test_`, donc aucun vrai paiement n'est possible. Carte de test Stripe : `4242 4242 4242 4242`, n'importe quelle date future, n'importe quel code.
