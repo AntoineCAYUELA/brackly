@@ -270,7 +270,7 @@ a:focus-visible {
 
 .match__etat {
   padding: 0.3rem 0.625rem;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   line-height: 1.3;
   font-weight: 600;
   color: var(--valide);
