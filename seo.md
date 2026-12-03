@@ -123,8 +123,14 @@ Sitemap: https://www.brackly.fr/sitemap.xml
 FLAG-B3-2
 
 ## Liens
-- À poser : LinkedIn (rubrique « Site web ») et GitHub (champ Website du dépôt) → https://www.brackly.fr/
-- Annuaires : reportés à vendredi (top.gg quand le bot sera public ; pas de lien payant ni d'échange).
+- Posés le 03/12 : LinkedIn (Coordonnées → Site web) et GitHub (dépôt brackly → About → Website) → https://www.brackly.fr/
+- Annuaires : reportés (top.gg quand le bot sera public ; pas de lien payant ni d'échange, link-building non installé car classé CRITICAL par Snyk).
+- D2 partiel : 2 liens posés, 3 annuaires à choisir vendredi.
+
+## Relecture et publication
+- Commit f85ae28 « Page : organiser un tournoi sur Discord » poussé : sitemap en ligne à 2 URL.
+- Page d'accueil déjà indexée par Google le 03/12 ; indexation de la page question demandée.
+- B4 partiel : audit seo-audit en ligne, Lighthouse mobile et publication LinkedIn du jour reportés à vendredi matin.
 
 ## Google et Bing
 - Search Console : propriété « Domaine » brackly.fr, validée le 03/12/2026 vers 10:57 par enregistrement TXT chez OVH (1er essai).
