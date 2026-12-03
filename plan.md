@@ -127,3 +127,7 @@ Reportées le 02/12/2026 (décision produit), dans cet ordre :
 Ce qui a tenu face au testeur T3 : boutons d'anciens tournois ou d'autres salons, actions et matchs forgés, auto-confirmation, clics simultanés (40 inscriptions pour 16 places, deux modos qui tranchent en même temps), scores piégés (`-1`, `1e1`, chiffres arabes), pseudos piégés (@everyone, mise en forme), requêtes non signées, et 200 tournois joués au hasard sans aucune incohérence.
 
 Tests après correction : **47 tests automatiques, tous verts** (3 lancements de suite) ; le script du testeur T3 (double clic simultané) passe.
+
+## À faire plus tard (audit SEO du 03/12)
+- Ajouter un vrai formulaire « Être prévenu du lancement » dans #lancement (les 2 liens y mènent, mais la section n'a pas de formulaire).
+- Avant le lancement public : décider du sort du bouton « Passer à Premium » (paiement Stripe en mode test).
