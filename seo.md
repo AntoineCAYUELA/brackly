@@ -85,6 +85,51 @@ rtk gain --quota -t pro : quota mensuel estimé 6,0M, quota préservé 0,0 %
 - Remplacer le bouton « Passer à Premium » par « Être prévenu du lancement » : refusé. Hors du référencement, et le livret interdit de toucher au bouton de paiement à cette étape (c'est la preuve du jour 3). Noté dans plan.md pour plus tard.
 - Remplacer le surtitre « Le bot de tournois Discord » par « Bientôt disponible » : refusé. Changement de design sans effet SEO, et « bientôt » serait alors répété 4 fois (title, description, premier paragraphe, surtitre).
 - Ajouter un formulaire dans #lancement : reporté (hors SEO), noté dans plan.md.
+FLAG-B2-d2e3d7c
+(commit d2e3d7c « Référencement : title, description, titres, canonical », poussé sur origin/main ; un seul h1 confirmé, contrôle visuel à 375 px)
+
+## Fichiers des robots
+FLAG-A2-1-422a6c1
+- robots.txt en ligne (curl.exe -s https://www.brackly.fr/robots.txt) :
+```
+User-agent: *
+Allow: /
+
+Sitemap: https://www.brackly.fr/sitemap.xml
+```
+- sitemap.xml en ligne : 1 <loc> (https://www.brackly.fr/), merci.html exclu et en noindex.
+- Adresse officielle : https://www.brackly.fr/ ; brackly.fr redirige en 308 vers www (une seule ligne en redirection dans Vercel → Domains).
+
+## Diagnostic C1 (réponses guidées : questions réexpliquées puis réponses données par l'assistant à ma demande)
+| # | Extrait | Problème ? | Étape bloquée | Correction |
+|---|---|---|---|---|
+| 1 | robots.txt : User-agent: * / Disallow: / | oui : interdit tout le site aux robots | explorer | Allow: / (ou retirer le Disallow) |
+| 2 | meta robots noindex dans index.html | oui : demande à Google de ne pas garder la page | indexer | retirer la balise de l'accueil (à garder seulement sur merci.html) |
+| 3 | canonical de panerio.xyz vers https://panerio.vercel.app/ | oui : Google indexe l'adresse vercel.app au lieu du domaine | indexer (mauvaise adresse retenue) | canonical vers https://panerio.xyz/ |
+| 4 | sitemap.xml avec http://localhost:3000/ | oui : localhost n'existe que sur le PC du développeur | découvrir / explorer | adresse publique https://… du site |
+| 5 | robots.txt : Sitemap: https://lokalo.xyz/sitemap.xml | non : c'est la bonne façon d'indiquer le plan du site | aucune | rien |
+
+## Page question
+- Adresse : https://www.brackly.fr/organiser-tournoi-discord.html
+- Question : Comment organiser un tournoi sur Discord ?
+- Title : Organiser un tournoi sur Discord : la méthode | Brackly (55 car.)
+- Description : Comment organiser un tournoi sur Discord : format, inscriptions, check-in, arbre, scores et litiges, avec un exemple à 16 joueurs et les outils possibles. (154 car.)
+- Sources (vérifiées le 03/12, HTTP 200) :
+  - https://support.discord.com/hc/articles/4409494125719 (événements Discord : permission « Créer des événements »)
+  - https://support-apps.discord.com/hc/en-us/articles/26592957841303-How-to-Discover-and-Add-Apps (ajouter une app : propriétaire ou « Gérer le serveur »)
+  - https://challonge.com/ (formats proposés : élimination simple/double, round robin, suisse, check-in)
+- [À VÉRIFIER] : 0. Les nombres de matchs (15, 30-31, 120, 24) sont calculés (n-1, 2n-2 ou 2n-1, n(n-1)/2), pas sourcés. Aucun prix de Challonge/Start.gg affiché (non vérifié, donc retiré).
+- Page rédigée par l'assistant puis relue ; lien ajouté dans le pied de page d'index.html ; ajoutée au sitemap.
+FLAG-B3-2
+
+## Liens
+- À poser : LinkedIn (rubrique « Site web ») et GitHub (champ Website du dépôt) → https://www.brackly.fr/
+- Annuaires : reportés à vendredi (top.gg quand le bot sera public ; pas de lien payant ni d'échange).
 
 ## Google et Bing
 - Search Console : propriété « Domaine » brackly.fr, validée le 03/12/2026 vers 10:57 par enregistrement TXT chez OVH (1er essai).
+- Type de propriété : Domaine (brackly.fr).
+- Sitemap https://www.brackly.fr/sitemap.xml envoyé le 03/12 vers 13:55 : état « Impossible de récupérer » au premier affichage (fréquent les premières minutes), à revérifier. Pages découvertes : 1 attendue (1 <loc>), à confirmer.
+- Inspection de https://www.brackly.fr/ : test en ligne à 13:57 → « L'URL est disponible pour Google » ; indexation demandée vers 13:58.
+- Bing Webmaster Tools : brackly.fr importé depuis Search Console le 03/12 vers 14:07 (données en traitement sous 48 h). Capture : captures/bing.png (aucun e-mail visible). Sitemap ajouté aussi à la main dans Bing → Plans de site.
+FLAG-A3-1-1358
