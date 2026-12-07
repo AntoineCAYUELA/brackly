@@ -1,0 +1,122 @@
+/* Brackly : les pages de lecture (guide, merci, mentions légales, confidentialité).
+   Même monde que l'accueil : rouge contre bleu, l'or quand les deux sont d'accord. */
+
+@font-face {
+  font-family: "Anybody";
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/anybody@5.3.0/files/anybody-latin-wdth-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Onest";
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/onest@5.3.1/files/onest-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --rouge: #d92a1c;
+  --rouge-vif: #ff6a5c;
+  --bleu: #2350e0;
+  --bleu-vif: #7d9cff;
+  --or: #ffb547;
+  --encre: #0d0b16;
+  --encre-2: #1a1728;
+  --trait: #3a3550;
+  --blanc: #fff;
+  --doux: #bdb8d0;
+  --titre: "Anybody", "Arial Black", sans-serif;
+  --texte: "Onest", system-ui, sans-serif;
+  --marge: clamp(1.25rem, 4.5vw, 5rem);
+  --sortie: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--encre); }
+body { margin: 0; color: var(--blanc); font: 400 1.0625rem/1.65 var(--texte); overflow-x: clip; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--titre); font-weight: 800; line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+::selection { background: var(--or); color: var(--encre); }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+.evitement { position: fixed; z-index: 30; left: 1rem; top: -5rem; padding: 0.75rem 1rem; background: var(--blanc); color: var(--encre); }
+.evitement:focus { top: 1rem; }
+
+/* ---------- En-tête et pied ---------- */
+.entete { position: sticky; z-index: 20; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem var(--marge); background: rgb(13 11 22 / 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--trait); }
+.marque { display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; font: 800 1.375rem/1 var(--titre); letter-spacing: -0.02em; text-decoration: none; }
+.marque svg { width: 2.25rem; fill: none; stroke-width: 6; stroke-linecap: square; }
+.marque path:nth-child(1) { stroke: var(--rouge-vif); }
+.marque path:nth-child(2) { stroke: var(--bleu-vif); }
+.marque path:nth-child(3) { stroke: var(--or); }
+
+.pied { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2rem; margin-top: clamp(4rem, 10vw, 8rem); padding: 1.5rem var(--marge) calc(1.5rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--trait); color: var(--doux); }
+.pied p { margin-right: auto; font: 800 1.125rem/1 var(--titre); color: var(--blanc); }
+.pied a { padding: 0.5rem 0; }
+
+/* ---------- Boutons : deux moitiés d'or se rejoignent au survol ---------- */
+.bouton {
+  position: relative; display: inline-grid; place-items: center; overflow: hidden; isolation: isolate;
+  min-height: 3.75rem; padding: 0.75rem 2rem; border-radius: 0.5rem;
+  background: var(--blanc); color: var(--encre);
+  font: 750 1.125rem/1.1 var(--texte); text-decoration: none; white-space: nowrap;
+}
+.bouton::before, .bouton::after { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; width: 50.5%; background: var(--or); transition: transform 420ms var(--sortie); }
+.bouton::before { left: 0; transform: translateX(-101%); }
+.bouton::after { right: 0; transform: translateX(101%); }
+.bouton:hover::before, .bouton:hover::after, .bouton:focus-visible::before, .bouton:focus-visible::after { transform: none; }
+.bouton:active { scale: 0.98; }
+.bouton--petit { min-height: 2.75rem; padding: 0.5rem 1.125rem; font-size: 0.9375rem; }
+
+/* ---------- Tête de page : le rouge et le bleu se rejoignent, l'or au point de contact ---------- */
+.tete { position: relative; padding: clamp(3.5rem, 9vw, 7rem) var(--marge) 0; }
+.tete__sur { display: inline-block; margin-bottom: 1.25rem; padding: 0.3em 0.7em; border-radius: 0.35em; background: var(--encre-2); color: var(--or); font: 700 0.875rem/1.2 var(--texte); letter-spacing: 0.04em; text-transform: uppercase; }
+.tete h1 { max-width: 18ch; font-size: clamp(2.25rem, 6.4vw, 5rem); }
+.tete__chapo { max-width: 60ch; margin-top: 1.5rem; color: #dcd8ea; font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.55; }
+.jonction { display: flex; align-items: center; height: 10px; margin-top: clamp(2.5rem, 6vw, 4rem); }
+.jonction::before, .jonction::after { content: ""; flex: 1; height: 100%; animation: jonction 1100ms var(--sortie) 150ms backwards; }
+.jonction::before { background: var(--rouge); transform-origin: 0 50%; }
+.jonction::after { background: var(--bleu); transform-origin: 100% 50%; }
+.jonction i { flex: none; width: 3.5rem; height: 18px; background: var(--or); animation: eclat 500ms var(--sortie) 1050ms backwards; }
+@keyframes jonction { from { transform: scaleX(0); } }
+@keyframes eclat { from { transform: scale(0, 0.3); } }
+
+/* ---------- Texte courant ---------- */
+.corps { padding: clamp(2.5rem, 6vw, 4.5rem) var(--marge) 0; }
+.corps > * { max-width: 44rem; }
+.etape { position: relative; padding-top: 2.75rem; }
+.etape + .etape { margin-top: 1rem; border-top: 1px solid var(--trait); }
+.etape h2 { font-size: clamp(1.625rem, 3.2vw, 2.375rem); }
+.etape h2 .num { display: block; margin-bottom: 0.5rem; color: var(--or); font: 800 1rem/1 var(--titre); letter-spacing: 0.02em; font-stretch: 120%; }
+.etape h3 { margin-top: 1.75rem; font-size: 1.25rem; }
+.etape p, .etape ul { margin-top: 1rem; }
+.etape p, .etape li { color: #dcd8ea; }
+.etape strong { color: var(--blanc); font-weight: 650; }
+.etape ul { display: grid; gap: 0.875rem; }
+.etape li { position: relative; padding-left: 1.75rem; }
+.etape li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.875rem; height: 4px; background: linear-gradient(90deg, var(--rouge) 50%, var(--bleu) 50%); }
+.etape a { color: var(--blanc); }
+.etape dl { display: grid; gap: 0.25rem 1.5rem; margin-top: 1rem; }
+.etape dt { color: var(--doux); font-size: 0.9375rem; }
+.etape dd { margin: 0 0 0.75rem; }
+@media (min-width: 40rem) { .etape dl { grid-template-columns: 13rem 1fr; } .etape dd { margin: 0; } }
+.a-completer { padding: 0.1em 0.4em; border-radius: 0.25em; background: var(--or); color: var(--encre); font-weight: 650; }
+.maj { margin-top: 2.5rem; color: var(--doux); font-size: 0.9375rem; }
+
+/* ---------- Appel final ---------- */
+.appel { margin: clamp(3.5rem, 8vw, 6rem) var(--marge) 0; padding: clamp(2rem, 5vw, 3.5rem); border-radius: 1.25rem; background: linear-gradient(100deg, var(--rouge) 49.9%, var(--bleu) 50%); }
+.appel h2 { max-width: 20ch; font-size: clamp(1.75rem, 3.6vw, 3rem); }
+.appel p { max-width: 52ch; margin-top: 1rem; font-size: 1.125rem; }
+.appel .bouton { margin-top: 1.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; }
+}

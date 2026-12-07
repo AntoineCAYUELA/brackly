@@ -2,42 +2,43 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Merci, Brackly Premium</title>
-  <meta name="theme-color" content="#0e1016">
+  <meta name="theme-color" content="#0d0b16">
   <meta name="robots" content="noindex">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css">
-  <style>
-    /* Titre plus long que celui de l'accueil : un peu plus petit et plus large. */
-    #titre-merci { max-width: 20ch; font-size: clamp(2rem, 8vw, 3.5rem); }
-  </style>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="pages.css">
 </head>
 <body>
 
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
   <header class="entete">
-    <div class="enveloppe entete__ligne">
-      <p class="marque">Brackly</p>
-    </div>
+    <a class="marque" href="./" aria-label="Brackly, accueil">
+      <svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 5h18v13"/><path d="M4 31h18V18"/><path d="M22 18h22"/></svg>
+      <span translate="no">Brackly</span>
+    </a>
   </header>
 
-  <main>
-    <section class="haut" aria-labelledby="titre-merci">
-      <div class="enveloppe">
-        <p class="surtitre">Brackly Premium</p>
-        <h1 id="titre-merci">Merci, ton abonnement Brackly Premium est actif.</h1>
-        <p class="haut__sous-titre">Les fonctions Premium arrivent après le lancement : on te prévient dès qu’elles sont prêtes.</p>
-        <a class="bouton" href="/">Retour à l’accueil</a>
-      </div>
-    </section>
+  <main id="contenu">
+    <header class="tete">
+      <p class="tete__sur">Brackly Premium</p>
+      <h1>Merci, ton abonnement Brackly Premium est actif.</h1>
+      <p class="tete__chapo">Les fonctions Premium arrivent après le lancement&nbsp;: on te prévient dès qu’elles sont prêtes.</p>
+      <div class="jonction" aria-hidden="true"><i></i></div>
+      <p style="margin-top:2.5rem"><a class="bouton" href="./"><span>Retour à l’accueil</span></a></p>
+    </header>
   </main>
 
   <footer class="pied">
-    <div class="enveloppe">
-      <p class="marque">Brackly</p>
-    </div>
+    <p translate="no">Brackly</p>
+    <a href="organiser-tournoi-discord.html">Comment organiser un tournoi sur Discord</a>
+    <a href="https://www.linkedin.com/in/antoine-cayuela-100627422/" rel="noopener">Suivre le projet sur LinkedIn</a>
+    <a href="mentions-legales.html">Mentions légales</a>
+    <a href="confidentialite.html">Confidentialité</a>
   </footer>
 
 </body>

@@ -8,3 +8,6 @@ node_modules/
 
 # Coffre Obsidian vide créé par erreur
 MaStartup/
+
+# Projet vidéo teaser (HyperFrames), pas pour le site
+video/

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Confidentialité | Brackly</title>
+  <meta name="theme-color" content="#0d0b16">
+  <meta name="description" content="Données enregistrées par le bot Discord Brackly et le site brackly.fr : quoi, pourquoi, combien de temps, et tes droits.">
+  <link rel="canonical" href="https://www.brackly.fr/confidentialite.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <a class="marque" href="./" aria-label="Brackly, accueil">
+      <svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 5h18v13"/><path d="M4 31h18V18"/><path d="M22 18h22"/></svg>
+      <span translate="no">Brackly</span>
+    </a>
+    <a class="bouton bouton--petit" href="./"><span>Retour à l’accueil</span></a>
+  </header>
+
+  <main id="contenu">
+    <header class="tete">
+      <p class="tete__sur">Données personnelles</p>
+      <h1 id="titre-principal">Confidentialité</h1>
+      <p class="tete__chapo">Brackly garde le minimum pour faire tourner ton tournoi, puis l’efface tout seul.</p>
+      <div class="jonction" aria-hidden="true"><i></i></div>
+    </header>
+
+    <article class="corps" aria-labelledby="titre-principal">
+      <section class="etape" aria-labelledby="t-site">
+        <h2 id="t-site">Sur le site</h2>
+        <ul>
+          <li><strong>Aucun cookie, aucune mesure d’audience, aucune publicité.</strong></li>
+          <li>La démo du tournoi tourne dans ton navigateur&nbsp;: le pseudo que tu y tapes n’est envoyé nulle part.</li>
+          <li>Comme tout site, l’hébergeur Vercel voit l’adresse IP des visiteurs pour livrer les pages. Les polices de caractères viennent de jsDelivr, qui la voit aussi.</li>
+        </ul>
+      </section>
+      <section class="etape" aria-labelledby="t-bot">
+        <h2 id="t-bot">Dans ton serveur Discord</h2>
+        <p>Pour chaque tournoi, le bot enregistre&nbsp;:</p>
+        <ul>
+          <li>le nom du tournoi, le jeu et le format (BO1, BO3 ou BO5)&nbsp;;</li>
+          <li>les identifiants du serveur et du salon, et l’identifiant Discord de l’orga qui l’a créé&nbsp;;</li>
+          <li>l’identifiant Discord et le pseudo de chaque inscrit (le pseudo du serveur, ou à défaut le nom Discord)&nbsp;;</li>
+          <li>les présences au check-in, l’arbre et les scores déclarés, confirmés ou contestés.</li>
+        </ul>
+        <p>Il ne lit pas les messages du salon et ne garde rien d’autre. Ces données servent seulement à faire tourner le tournoi.</p>
+        <p><strong>Elles sont effacées automatiquement 30&nbsp;jours après la dernière action sur le tournoi.</strong> Elles sont stockées dans une base Upstash et traitées par Vercel.</p>
+      </section>
+      <section class="etape" aria-labelledby="t-paiement">
+        <h2 id="t-paiement">Paiement de Premium</h2>
+        <p>Le paiement passe par Stripe. Ta carte est saisie chez Stripe&nbsp;: Brackly ne voit jamais son numéro.</p>
+      </section>
+      <section class="etape" aria-labelledby="t-droits">
+        <h2 id="t-droits">Tes droits</h2>
+        <p>Tu peux demander à voir, corriger ou effacer tes données en écrivant à <span class="a-completer">à compléter</span>. Tu peux aussi saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.</p>
+      </section>
+      <p class="maj">Dernière mise à jour&nbsp;: 5&nbsp;décembre 2026.</p>
+    </article>
+  </main>
+
+  <footer class="pied">
+    <p translate="no">Brackly</p>
+    <a href="organiser-tournoi-discord.html">Comment organiser un tournoi sur Discord</a>
+    <a href="https://www.linkedin.com/in/antoine-cayuela-100627422/" rel="noopener">Suivre le projet sur LinkedIn</a>
+    <a href="mentions-legales.html">Mentions légales</a>
+    <a href="confidentialite.html">Confidentialité</a>
+  </footer>
+
+</body>
+</html>

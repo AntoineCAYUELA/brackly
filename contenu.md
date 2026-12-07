@@ -40,17 +40,21 @@ Source : Un joueur qui cherche comment organiser une ligue communautaire, sur Re
 Titre de section : Gratuit jusqu’à 16 joueurs, arbre dans Discord compris.
 
 Offre Gratuit : 0 €
-Détail : Jusqu’à 16 joueurs par tournoi. Inscription, arbre dans Discord et scores confirmés inclus.
+- Élimination simple, de 2 à 16 joueurs
+- Matchs en BO1, BO3 ou BO5
+- Inscription en un clic et check-in
+- Scores confirmés, litiges tranchés par les modos
+- Double élimination et poules (étiquette : bientôt)
 
-Offre Premium (étiquette : Après le lancement) : 2,99 € par mois et par serveur
-Détail : Pour les orgas qui veulent gagner du temps :
-- Jusqu’à 128 joueurs par tournoi
-- Ton tournoi de la semaine relancé en un clic
-- Rappels automatiques en message privé avant le check-in et chaque match
-- Équipes : duos et squads
-- Classement ELO et stats entre les tournois
-- Export des résultats
-Bouton : Passer à Premium (lien de paiement Stripe, mode test)
+Offre Premium (étiquette : à venir) : 2,99 € par mois et par serveur
+Sous-titre : Le temps que l’orga gagne.
+En vedette, Photo du score : Tape /score avec la capture de fin de partie : Brackly lit le score, ton adversaire confirme en un clic.
+- Salle de match automatique : un vocal et un fil privés par match, check-in et forfait automatiques
+- Choix et bannissement des maps par boutons
+- L’arbre en direct sur ton stream (OBS)
+- Ton tournoi de la semaine relancé en un clic, jusqu’à 128 joueurs
+- Rappels en message privé avant le check-in et chaque match
+(Modèle validé par Antoine le 07/12/2026.)
 
 ## Questions fréquentes
 Q : Challonge ou Start.gg existent déjà. Pourquoi Brackly ?
@@ -59,8 +63,14 @@ R : Ils obligent tes joueurs à sortir de Discord. Avec Brackly, tout le tournoi
 Q : Et si deux joueurs ne sont pas d’accord sur le score ?
 R : Le match passe en litige et tes modos tranchent. Le reste du tournoi continue.
 
-Q : Faut-il savoir coder ?
-R : Non. Tu ajoutes le bot à ton serveur, tu crées le tournoi, les joueurs font le reste.
+Q : Et si l’adversaire ne répond pas ?
+R : Un modo valide le résultat à sa place, avec un bouton sous le score déclaré.
+
+Q : Et si un inscrit ne se présente pas ?
+R : Ouvre le check-in juste avant de commencer : seuls les joueurs qui ont touché « Je suis là » entrent dans l’arbre.
+
+Q : Qui peut créer un tournoi sur mon serveur ?
+R : Par défaut, les membres qui ont la permission « Gérer le serveur ». Tu peux l’ouvrir à un rôle « Orga » dans Paramètres du serveur → Intégrations → Brackly.
 
 ## Lancement
 Titre de section : Brackly arrive bientôt.
