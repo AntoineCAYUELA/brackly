@@ -54,6 +54,7 @@ En vedette, Photo du score : Tape /score avec la capture de fin de partie : Brac
 - L’arbre en direct sur ton stream (OBS)
 - Ton tournoi de la semaine relancé en un clic, jusqu’à 128 joueurs
 - Rappels en message privé avant le check-in et chaque match
+Bouton : Passer Premium (paiement test), lien de paiement Stripe en mode test, retour sur merci.html
 (Modèle validé par Antoine le 07/12/2026.)
 
 ## Questions fréquentes

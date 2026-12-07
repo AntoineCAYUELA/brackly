@@ -578,7 +578,7 @@
     f = H * 1.15;
     etroit = borner((L / H) * 0.9, 0.4, 1);
     pieces = decors.map((d) => d.map((s) => s.map(([a, c, z]) => [a * etroit, c, z])));
-    dpr = Math.min(devicePixelRatio, 1.5);
+    dpr = Math.min(devicePixelRatio, 1);
     toile.width = L * dpr; toile.height = H * dpr;
     objets.forEach((_, i) => relever(i));
     demarrer();

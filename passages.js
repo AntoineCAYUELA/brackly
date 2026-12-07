@@ -88,18 +88,11 @@
     cadre.replaceChildren(copie);
     police = parseFloat(getComputedStyle(app).fontSize) / parseFloat(getComputedStyle(c).fontSize);
     const tete = $('.chat__tete', c), moi = $('.pc__moi', c), place = (e) => { const a = c.getBoundingClientRect(), b = e.getBoundingClientRect(), k = a.width / L || 1; return [(b.left - a.left) / k, (b.top - a.top) / k, (b.right - a.left) / k, (b.bottom - a.top) / k]; };
-    const [g, , , h] = place(tete), haut = copie.cloneNode(true);
-    haut.style.clipPath = `polygon(0 0, 100% 0, 100% ${h}px, ${g}px ${h}px, ${g}px 100%, 0 100%)`;
-    $('.pc__moi', haut)?.remove();
-    cadre.append(haut);
-    morceaux = [[copie, 1], [haut, 0]];
-    if (moi?.offsetHeight) {
-      const bas = copie.cloneNode(true), m = place(moi);
-      bas.style.clipPath = `inset(${m[1]}px ${L - m[2]}px ${H - m[3]}px ${m[0]}px)`;
-      cadre.append(bas);
-      morceaux.push([bas, 1]);
-    }
+    // Une seule copie : trois, c'était trop lourd pour les petites machines.
+    morceaux = [[copie, 1]];
+    pret = true;
   }
+  let pret = false;
   function altTab(q) {
     const entre = q > 0 && q < 1, z = entre ? q * 1.7 : 0;
     if (z < 0.4 || !entre) { monde.plongee = Math.min(1, z); monde.reveiller(); }
@@ -107,10 +100,10 @@
     for (const e of discrets) e.style.opacity = o;
     bureau.style.display = entre ? 'block' : '';
     entete.style.translate = entre ? `0 ${-105 * (doux(part(q, 0.2, 0.34)) - doux(part(q, 0.93, 1)))}%` : '';
-    if (!entre) { objet.style.opacity = ''; police = 0; rattacher(arene); return; }
+    if (!entre) { objet.style.opacity = ''; rattacher(arene); if (q <= 0) pret = false; return; }
     const r = monde.ecran();
-    if (!police) {
-      copier();
+    if (arene.style.position !== 'fixed') {
+      if (!pret) copier();
       detacher(arene, 0, { height: `${H}px`, minHeight: 0, overflow: 'hidden', transformOrigin: '0 0', willChange: 'transform, opacity' });
     }
 
@@ -281,7 +274,7 @@
     if (sections.some(detache)) return; // un passage est en cours : on garde les mesures
     const avant = debuts.length ? ou(scrollY) : null;
     H = cale.offsetHeight; L = racine.clientWidth;
-    dpr = Math.min(devicePixelRatio, 1.25);
+    dpr = 1;
     voile.width = L * dpr; voile.height = (H + 100) * dpr;
     voile.style.height = `${H + 100}px`;
     etape = ETAPE * H;
@@ -315,6 +308,11 @@
     const u = borner((y - debuts[1]) / etape, 0, BOUT), n = Math.min(3, Math.floor(u));
     monde.cran(Math.min(4, n + doux(part(u - n, 0.2, 0.8))), true);
     monde.montrer?.(qs[0] > 0 && qs[1] < 1);
+    // Le fond de l'accueil s'arrête quand le salon le couvre.
+    const couvert = qs[0] >= 1;
+    if (couvert !== !!monde.couvert) { monde.couvert = couvert; if (!couvert) monde.reveillerFond?.(); }
+    // La copie de Discord pour l'Alt+Tab se prépare pendant qu'on lit la dernière étape, pas au premier coup de molette.
+    if (!pret && u > 3.3 && qs[1] <= 0) (window.requestIdleCallback ?? setTimeout)(() => { if (!pret && !sections.some(detache)) copier(); });
 
     // D'abord les passages qu'on vient de quitter reprennent leur état de repos, puis celui en cours se dessine.
     let actif = -1;

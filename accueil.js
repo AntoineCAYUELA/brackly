@@ -154,6 +154,8 @@
         scoreB.style.setProperty('--largeur', `${100 - l}%`);
         largeurAvant = l;
       }
+      // Caché sous le salon : le fond ne se dessine plus.
+      if (window.brackly.couvert) return;
       if (!window.brackly.ouvre) dessiner();
       const bouge = Math.abs(cible.or - etat.or) + Math.abs(cible.penche - etat.penche) + Math.abs(cible.litige - etat.litige) > 0.004;
       if (visible && (!fige || bouge)) demarrer();
@@ -161,7 +163,7 @@
     const demarrer = () => { image ||= requestAnimationFrame(boucle); };
 
     const tailler = () => {
-      const e = Math.min(devicePixelRatio, 1.5) * (innerWidth > 1600 ? 0.75 : 1) * finesse;
+      const e = Math.min(devicePixelRatio, 1) * (innerWidth > 1600 ? 0.75 : 1) * finesse;
       toile.width = duel.clientWidth * e;
       toile.height = duel.clientHeight * e;
       gl.viewport(0, 0, toile.width, toile.height);
@@ -171,6 +173,7 @@
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !calme.matches) demarrer(); }).observe(duel);
     toile.addEventListener('webglcontextlost', () => racine.classList.add('sans-gl'));
 
+    window.brackly.reveillerFond = () => { if (visible && !calme.matches) demarrer(); };
     window.brackly.fond = dessiner; // pendant l'ouverture, passages.js dessine lui-même chaque image
     peindre = () => {
       if (!calme.matches) return demarrer();
@@ -215,8 +218,10 @@
   function defiler() {
     prevu = false;
     const H = innerHeight;
+    // Avec les passages, la position seule suffit : pas de mesure de la page à chaque image.
+    if (racine.classList.contains('en-passages')) { entete.classList.toggle('est-colle', scrollY > H * 0.25); return; }
     entete.classList.toggle('est-colle', scrollY > 8 && (titre.getBoundingClientRect().top < 76 || scrollY > duel.offsetHeight - H * 0.7));
-    if (calme.matches || racine.classList.contains('en-passages')) return;
+    if (calme.matches) return;
     for (const z of zones) {
       const r = z.getBoundingClientRect();
       if (r.top < H && r.bottom > 0) z.style.setProperty('--p', Math.max(0, Math.min(1, (H - r.top) / Math.min(H, r.height))).toFixed(3));

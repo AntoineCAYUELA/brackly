@@ -418,6 +418,8 @@ button.db:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .vedette p { margin-top: 0.25rem; font-size: 0.9375rem; line-height: 1.45; }
 .vedette code { padding: 0.05em 0.35em; border-radius: 0.25em; background: var(--encre); color: var(--or); font: 600 0.875em/1 ui-monospace, monospace; }
 .premium ul { margin-top: 0.5rem; }
+.bouton--or { margin-top: 1rem; width: 100%; background: var(--or); color: var(--encre); }
+.bouton--or::before, .bouton--or::after { background: var(--blanc); }
 .premium li { padding: 0.5rem 0; font-weight: 500; font-size: 0.9375rem; line-height: 1.4; }
 
 /* ---------- Questions ---------- */
