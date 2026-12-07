@@ -163,7 +163,7 @@
     const demarrer = () => { image ||= requestAnimationFrame(boucle); };
 
     const tailler = () => {
-      const e = Math.min(devicePixelRatio, 1) * (innerWidth > 1600 ? 0.75 : 1) * finesse;
+      const e = 0.6 * (innerWidth > 1600 ? 0.8 : 1) * finesse; // fond flou par nature : moins de pixels, même rendu
       toile.width = duel.clientWidth * e;
       toile.height = duel.clientHeight * e;
       gl.viewport(0, 0, toile.width, toile.height);

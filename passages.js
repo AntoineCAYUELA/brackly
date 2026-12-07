@@ -150,6 +150,21 @@
     }
   }
 
+  // 2 bis. Le rouge et le bleu balaient l'écran en biais, l'or à la jointure : simple et léger.
+  function balayage(q) {
+    const fermer = doux(part(q, 0, 0.45)), ouvrir = doux(part(q, 0.55, 1)), p = L * 0.18;
+    const g = -p + (L / 2 + p) * fermer, d = L + p - (L / 2 + p) * fermer, h = (H + 100) * ouvrir;
+    x.fillStyle = ROUGE;
+    polygone([[-10, h - 10], [g + p / 2, h - 10], [g - p / 2, H + 110], [-10, H + 110]]);
+    x.fillStyle = BLEU;
+    polygone([[L + 10, h - 10], [d + p / 2, h - 10], [d - p / 2, H + 110], [L + 10, H + 110]]);
+    const choc = part(q, 0.4, 0.5) * (1 - ouvrir);
+    if (!choc) return;
+    x.strokeStyle = OR; x.lineWidth = 6; x.globalAlpha = choc;
+    x.beginPath(); x.moveTo(L / 2 + p / 2, h - 10); x.lineTo(L / 2 - p / 2, H + 110); x.stroke();
+    x.globalAlpha = 1;
+  }
+
   // 3. Les deux camps s'emboîtent : ils sont d'accord, l'or jaillit de la jointure.
   function accord(q) {
     const n = 7, d = Math.min(64, L * 0.085), h = (H + 120) / n, f = doux(part(q, 0, 0.4)), o = part(q, 0.54, 1) ** 2 * (3 - 2 * part(q, 0.54, 1)) * (L / 2 + 2 * d);
@@ -238,7 +253,7 @@
   // longueur : en hauteurs d'écran ; repos : un temps immobile sur la section avant que le passage commence ; bascule : quand la section suivante se montre, sous le voile ; entree : l'arrivée de son contenu.
   const PASSAGES = [
     { fn: dechirure, longueur: 0.9, bascule: 0 },
-    { fn: altTab, longueur: 2.2, bascule: 0, entree: 0.5 },
+    { fn: balayage, longueur: 1.2, bascule: 0.5, entree: 0.55 },
     { fn: accord, longueur: 1.2, bascule: 0.5, entree: 0.6 },
     { fn: bulles, longueur: 1, bascule: 1, entree: 1 },
     { fn: elimination, longueur: 1.3, repos: 0.8, bascule: 0.78, entree: 0.78 },
@@ -268,17 +283,20 @@
     for (let i = p.length - 1; i >= 0; i--) if (y >= p[i]) return [i, i === p.length - 1 ? y - p[i] : (y - p[i]) / Math.max(1, p[i + 1] - p[i])];
     return [0, 0];
   }
-  const cible = (s) => (s === salon ? debuts[1] + etape : debuts[sections.indexOf(s)]);
+  const cible = (s) => debuts[sections.indexOf(s)];
 
+  // Une hauteur d'écran (100svh), mesurée sur un repère invisible.
+  const mesure = document.createElement('div');
+  mesure.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:100svh;visibility:hidden;pointer-events:none';
+  document.body.append(mesure);
   function mesurer() {
     if (sections.some(detache)) return; // un passage est en cours : on garde les mesures
     const avant = debuts.length ? ou(scrollY) : null;
-    H = cale.offsetHeight; L = racine.clientWidth;
+    H = mesure.offsetHeight; L = racine.clientWidth;
     dpr = 1;
     voile.width = L * dpr; voile.height = (H + 100) * dpr;
     voile.style.height = `${H + 100}px`;
     etape = ETAPE * H;
-    salon.style.height = `${Math.round(H + BOUT * etape)}px`;
     Z = PASSAGES.map((p) => Math.round((p.longueur + (p.repos ?? 0)) * H));
     boites.forEach((b, k) => {
       b.firstChild.style.height = `${k ? Z[k - 1] : 0}px`;
@@ -304,15 +322,10 @@
     // q : la part du passage déjà faite (à un demi-pixel près, pour tomber juste aux deux bouts).
     const qs = PASSAGES.map((p, k) => { const a = fins[k] + Math.round((p.repos ?? 0) * H), d = debuts[k + 1] - a, q = (y - a) / d; return y <= a + 0.5 ? Math.min(0, q) : y >= debuts[k + 1] - 0.5 ? Math.max(1, q) : q; });
 
-    // Le salon : de l'étape 0 (le titre) à l'étape 4.
-    const u = borner((y - debuts[1]) / etape, 0, BOUT), n = Math.min(3, Math.floor(u));
-    monde.cran(Math.min(4, n + doux(part(u - n, 0.2, 0.8))), true);
-    monde.montrer?.(qs[0] > 0 && qs[1] < 1);
     // Le fond de l'accueil s'arrête quand le salon le couvre.
     const couvert = qs[0] >= 1;
     if (couvert !== !!monde.couvert) { monde.couvert = couvert; if (!couvert) monde.reveillerFond?.(); }
     // La copie de Discord pour l'Alt+Tab se prépare pendant qu'on lit la dernière étape, pas au premier coup de molette.
-    if (!pret && u > 3.3 && qs[1] <= 0) (window.requestIdleCallback ?? setTimeout)(() => { if (!pret && !sections.some(detache)) copier(); });
 
     // D'abord les passages qu'on vient de quitter reprennent leur état de repos, puis celui en cours se dessine.
     let actif = -1;
@@ -369,7 +382,7 @@
   }));
   let rafM = 0;
   const ro = new ResizeObserver(() => { if (!rafM) rafM = requestAnimationFrame(() => { rafM = 0; mesurer(); }); });
-  [cale, ...sections].forEach((e) => ro.observe(e));
+  [mesure, ...sections].forEach((e) => ro.observe(e));
   addEventListener('scroll', bientot, { passive: true });
   addEventListener('hashchange', lien);
   addEventListener('load', () => { mesurer(); lien(); });
@@ -385,13 +398,16 @@
     if (!suite) monde.revoir?.();
     if (suite) minuteur = setTimeout(preparer, 160, etapes.slice(1));
   }
-  document.fonts.ready.then(() => { minuteur = setTimeout(preparer, 400, [0.5, 0.8, 1, 1.3, 2, 3, 3.7, 4]); });
+
+  // Les étapes du salon apparaissent en fondu, une fois, quand elles arrivent à l'écran.
+  const vu = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('est-vu'); vu.unobserve(e.target); } }), { rootMargin: '0px 0px -15% 0px' });
+  salon.querySelectorAll('.pas').forEach((p) => vu.observe(p));
 
   /* ---------- Relief sous la souris ---------- */
   addEventListener('pointermove', (ev) => {
     if (ev.pointerType !== 'mouse') return;
-    racine.style.setProperty('--mx', (ev.clientX / innerWidth - 0.5).toFixed(3));
-    racine.style.setProperty('--my', (ev.clientY / innerHeight - 0.5).toFixed(3));
+    // Seulement sur les deux sections qui s'en servent : changer la racine recalculait toute la page.
+    for (const s of [prix, fin]) { s.style.setProperty('--mx', (ev.clientX / innerWidth - 0.5).toFixed(3)); s.style.setProperty('--my', (ev.clientY / innerHeight - 0.5).toFixed(3)); }
   }, { passive: true });
   mesurer();
 })();

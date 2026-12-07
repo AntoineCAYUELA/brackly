@@ -3,7 +3,8 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Version simple pour tout le monde : les étapes l'une sous l'autre, sans 3D ni dessin animé (fluide partout).
+  const calme = true;
   const salon = $('.salon'), cale = $('.salon__cale'), toile = $('.salon__lignes');
   const pas = $$('.pas'), reperes = $$('.reperes button'), annonce = $('.salon__annonce');
   const monde = window.brackly;

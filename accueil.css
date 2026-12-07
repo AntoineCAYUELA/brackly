@@ -460,7 +460,6 @@ details p::before { content: ""; position: absolute; left: 1.375rem; top: 1.5rem
 
 /* ---------- Passages entre les sections (passages.js) ---------- */
 .voile { display: none; position: fixed; z-index: 15; inset: 0 0 auto; width: 100%; pointer-events: none; }
-.duel :is(.camp, .duel__texte, .duel__statut) { will-change: transform; }
 .en-passages { overflow-anchor: none; scroll-padding-top: 0; }
 /* Deux sections se superposent pendant un passage : la suivante est déjà épinglée en haut, sous le voile.
    Les cales (hauteurs posées par passages.js) donnent la longueur de défilement de chaque passage. */
@@ -468,7 +467,8 @@ details p::before { content: ""; position: absolute; left: 1.375rem; top: 1.5rem
 .tenue > * { pointer-events: auto; }
 .tenue__cale { pointer-events: none; }
 .en-passages .tenue > section { position: sticky; top: calc(100svh - var(--haut, 100svh)); bottom: calc(100svh - var(--haut, 100svh)); min-height: 100svh; }
-.en-passages .tenue > .salon { background: none; }
+.en-passages .salon .pas { transition: opacity 600ms ease-out, translate 700ms var(--sortie); }
+.en-passages .salon .pas:not(.est-vu) { opacity: 0; translate: 0 2rem; }
 .en-passages .est-cache { opacity: 0; pointer-events: none; }
 /* Discord en plein écran, puis Alt+Tab */
 .bureau { display: none; position: absolute; z-index: 10; inset: 0; overflow: clip; pointer-events: none; }
@@ -493,15 +493,13 @@ details p::before { content: ""; position: absolute; left: 1.375rem; top: 1.5rem
 @keyframes tirage { from { opacity: 0; transform: perspective(500px) translateX(calc(var(--s) * -70px)) rotateY(calc(var(--s) * -95deg)); } }
 .en-passages .arbre path:not(.or) { stroke-dasharray: 1; animation: trait 600ms var(--sortie) calc(var(--d) * 130ms + 260ms) backwards; }
 @keyframes trait { from { stroke-dashoffset: 1; } }
-.en-passages .picto:not(.picto--plan) path { stroke-dasharray: 1.02; stroke-dashoffset: 1.02; }
-.en-passages .est-entre .picto:not(.picto--plan) path { stroke-dashoffset: 0; transition: stroke-dashoffset 1100ms var(--sortie) 500ms; }
-.en-passages .est-entre .picto--plan path { animation: plan 2.4s linear infinite; }
+/* (plus d’animation en boucle sur les pictos : elle redessinait la section sans arrêt) */
 @keyframes plan { to { stroke-dashoffset: -0.12; } }
 .en-passages .prix:not(.est-entre) .prix__zero { scale: 0.4 0; }
 .en-passages .prix li, .en-passages details { transition: opacity 500ms 350ms, transform 800ms var(--sortie) 350ms; }
 .en-passages .prix:not(.est-entre) li { opacity: 0; transform: translateX(3rem); }
 .en-passages .questions:not(.est-entre) details { opacity: 0; transform: translateY(4rem) scale(0.8); }
-.prix__zero { transform: perspective(900px) rotateX(calc(var(--my, 0) * -14deg)) rotateY(calc(var(--mx, 0) * 16deg)); transform-origin: 0 80%; transition: transform 300ms ease-out, scale 1000ms var(--sortie); }
+.prix__zero { transform-origin: 0 80%; transition: scale 700ms var(--sortie); }
 .est-pose .final__marque { transform: perspective(1000px) rotateX(calc(var(--my, 0) * -22deg)) rotateY(calc(var(--mx, 0) * 28deg)); }
 .final__marque { transition: transform 300ms ease-out; }
 .en-passages .final__marque path { stroke-dashoffset: 1.02; }
