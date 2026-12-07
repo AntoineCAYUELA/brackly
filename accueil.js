@@ -195,7 +195,6 @@
   function montrerSommaire(oui) {
     sommaire.hidden = !oui;
     ouvrir.setAttribute('aria-expanded', oui);
-    ailleurs.forEach((e) => { e.inert = oui; });
     if (!oui) return;
     // La section à l'écran est signalée.
     const ici = $$('main > * section, main > section').findLast((x) => { const r = x.getBoundingClientRect(); return !x.classList.contains('est-cache') && r.top <= innerHeight / 2 && r.bottom > innerHeight / 2; });
@@ -203,6 +202,8 @@
     liens[0].focus();
   }
   ouvrir.addEventListener('click', () => montrerSommaire(sommaire.hidden));
+  // Un clic ailleurs referme le menu.
+  document.addEventListener('click', (ev) => { if (!sommaire.hidden && !sommaire.contains(ev.target) && !ouvrir.contains(ev.target)) montrerSommaire(false); });
   $('.sommaire__fermer').addEventListener('click', () => { montrerSommaire(false); ouvrir.focus(); });
   sommaire.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { montrerSommaire(false); ouvrir.focus(); } });
   liens.forEach((l) => l.addEventListener('click', (ev) => {
